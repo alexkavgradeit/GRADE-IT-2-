@@ -5,186 +5,221 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GradeIt – AI condition grading for second-hand items</title>
 <style>
-:root{--bg:#f4f3ef;--surface:#fff;--surface2:#f8f7f4;--text:#16171a;--muted:#6b6b70;--line:#e4e2dc;--ink:#111214;--ink-text:#fff;--gold:#c9972b;--ok:#0f9f6e;--bad:#d4382c;--warn:#c98a06;
+:root{--bg:#f4f4f5;--surface:#fff;--surface2:#f4f4f5;--text:#0a0a0a;--muted:#71717a;--line:#e4e4e7;--ink:#0a0a0a;--ink-text:#fff;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f11;--surface:#17181b;--surface2:#1d1e22;--text:#f1f0ec;--muted:#a3a2a8;--line:#2c2d32;--ink:#f1f0ec;--ink-text:#111214;--gold:#e2b552;--ok:#3fcf98;--bad:#f0675c;--warn:#e9b23c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e0f11;--surface:#17181b;--surface2:#1d1e22;--text:#f1f0ec;--muted:#a3a2a8;--line:#2c2d32;--ink:#f1f0ec;--ink-text:#111214;--gold:#e2b552;--ok:#3fcf98;--bad:#f0675c;--warn:#e9b23c;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09090b;--surface:#141416;--surface2:#1f1f23;--text:#fafafa;--muted:#a1a1aa;--line:#2a2a2f;--ink:#fafafa;--ink-text:#0a0a0a;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#09090b;--surface:#141416;--surface2:#1f1f23;--text:#fafafa;--muted:#a1a1aa;--line:#2a2a2f;--ink:#fafafa;--ink-text:#0a0a0a;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;color-scheme:dark}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
-.top{position:sticky;top:0;z-index:5;background:#0f1013;color:#fff;padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top,0px));margin-top:calc(-1 * env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
-.brand svg{width:28px;height:28px}
-.top .tag{font-size:.8rem;color:#b9b6ad}
-main{max-width:860px;margin:0 auto;padding:26px 18px 70px}
-.hero h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;margin:0 0 8px;letter-spacing:-.025em}
-.hero p{color:var(--muted);margin:0 0 22px;max-width:640px}
-.steps{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 20px;overflow-x:auto}
-.steps li{flex:1;min-width:92px;font-size:.78rem;font-weight:600;color:var(--muted);border-top:3px solid var(--line);padding-top:6px}
-.steps li.done{color:var(--text);border-color:var(--gold)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
-.card h2{font-size:1.1rem;margin:0 0 4px;letter-spacing:-.01em}
-.card .lead{color:var(--muted);font-size:.92rem;margin:0 0 16px}
-label,.lbl{font-weight:600;font-size:.86rem;display:block;margin-bottom:6px}
-input[type=text],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);font:inherit}
-textarea{min-height:64px;resize:vertical}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 20px;padding-top:calc(14px + env(safe-area-inset-top,0px));margin-top:calc(-1 * env(safe-area-inset-top,0px))}
+.brand{max-width:820px;margin:0 auto;display:flex;align-items:center;gap:9px;font-weight:700;font-size:1.05rem;letter-spacing:-.02em}
+.brand svg{width:22px;height:22px}
+main{max-width:820px;margin:0 auto;padding:34px 20px 70px}
+h1{font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.15;margin:0 0 26px;letter-spacing:-.035em;font-weight:700}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+.card h2{font-size:1rem;margin:0 0 4px;letter-spacing:-.01em;font-weight:650}
+.card .lead{color:var(--muted);font-size:.9rem;margin:0 0 16px}
+label,.lbl{font-weight:600;font-size:.84rem;display:block;margin-bottom:6px}
+input[type=text],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
+input[type=text]:focus,select:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{margin-bottom:14px}
-.drop{border:2px dashed var(--line);border-radius:16px;padding:34px 16px;text-align:center;color:var(--muted);cursor:pointer;background:var(--surface2);transition:border-color .15s}
-.drop:hover,.drop.over{border-color:var(--gold);color:var(--text)}
-.drop b{display:block;color:var(--text);font-size:1.05rem;margin-bottom:2px}
-.drop svg{width:34px;height:34px;margin-bottom:6px;opacity:.7}
-.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:14px}
+.drop{border:1.5px dashed color-mix(in srgb,var(--muted) 45%,transparent);border-radius:14px;padding:38px 16px;text-align:center;color:var(--muted);cursor:pointer;background:var(--surface2);transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--ink);color:var(--text)}
+.drop.small{padding:13px;font-size:.88rem}
+.drop.small svg{display:none}
+.drop.small b{display:inline;margin-right:6px;font-size:.92rem}
+.drop b{display:block;color:var(--text);font-size:1rem;font-weight:600;margin-bottom:2px}
+.drop svg{width:28px;height:28px;margin-bottom:8px;opacity:.6}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:14px}
 .thumb{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface2)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb .n{position:absolute;left:5px;top:5px;background:rgba(0,0,0,.7);color:#fff;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:8px}
-.thumb button{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;cursor:pointer;line-height:1}
-.count{font-size:.84rem;color:var(--muted);margin-top:8px}
-.primary{width:100%;padding:15px;border:0;border-radius:12px;background:var(--ink);color:var(--ink-text);font-weight:700;cursor:pointer;font-size:1rem}
-.primary:disabled{opacity:.4;cursor:not-allowed}
-.secondary{padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-weight:600;font-size:.9rem}
-.secondary:disabled{opacity:.45;cursor:not-allowed}
-.linkbtn{background:none;border:0;padding:0;color:var(--text);text-decoration:underline;cursor:pointer;font-size:.9rem}
-.err{color:var(--bad);margin-top:12px;font-size:.92rem}
-.progress{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--muted);font-size:.92rem}
-.spin{width:18px;height:18px;border:2.5px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite}
+.thumb .n{position:absolute;left:5px;top:5px;background:rgba(0,0,0,.72);color:#fff;font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:8px}
+.thumb .q{position:absolute;left:5px;bottom:5px;right:5px;font-size:.68rem;font-weight:700;padding:2px 6px;border-radius:6px;color:#fff;text-align:center}
+.thumb .q.Poor,.thumb .q.lowres{background:rgba(220,38,38,.9)}.thumb .q.Fair{background:rgba(217,119,6,.92)}.thumb .q.new{background:rgba(0,0,0,.72)}
+.thumb button{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.72);color:#fff;cursor:pointer;line-height:1}
+.count{font-size:.82rem;color:var(--muted);margin-top:8px}
+.warnbox{font-size:.86rem;margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
+.warnbox p{margin:0 0 4px}.warnbox p:last-child{margin:0}
+.primary{width:100%;padding:14px;border:0;border-radius:12px;background:var(--ink);color:var(--ink-text);font-weight:650;cursor:pointer;font-size:.98rem}
+.primary:disabled{opacity:.35;cursor:not-allowed}
+.secondary{padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-weight:600;font-size:.88rem}
+.secondary:hover:not(:disabled){border-color:var(--ink)}
+.secondary:disabled{opacity:.4;cursor:not-allowed}
+.linkbtn{background:none;border:0;padding:0;color:var(--text);text-decoration:underline;cursor:pointer;font-size:.88rem}
+.err{color:var(--bad);margin-top:12px;font-size:.9rem}
+.progress{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--muted);font-size:.9rem}
+.spin{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
-.chip{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
-.chip.high{color:var(--ok)}.chip.medium{color:var(--warn)}.chip.low{color:var(--bad)}
-.chip.crit{color:var(--bad);border-color:transparent;background:color-mix(in srgb,var(--bad) 12%,transparent)}
+/* instructions */
+.guide{background:transparent;border:1px solid var(--line);border-radius:16px;padding:0;margin-bottom:16px}
+.guide summary{cursor:pointer;padding:16px 22px;font-weight:650;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"+";font-size:1.2rem;color:var(--muted)}
+.guide[open] summary::after{content:"–"}
+.guide .in{padding:0 22px 20px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.guide h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
+.guide ol,.guide ul{margin:0;padding-left:18px;font-size:.88rem;display:grid;gap:5px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:650;padding:3px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;color:var(--muted)}
+.chip.high{color:var(--ok);border-color:currentColor}.chip.medium{color:var(--warn);border-color:currentColor}.chip.low{color:var(--bad);border-color:currentColor}
+.chip.crit{color:var(--bad);border-color:transparent;background:color-mix(in srgb,var(--bad) 10%,transparent)}
 .h-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.alert{border-radius:12px;padding:12px 14px;font-size:.9rem;margin:0 0 16px;background:color-mix(in srgb,var(--warn) 13%,transparent);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent)}
-.notes{font-size:.88rem;color:var(--muted);margin:0 0 14px}
+.alert{border-radius:12px;padding:12px 14px;font-size:.88rem;margin:0 0 16px;background:color-mix(in srgb,var(--warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
+.notes{font-size:.86rem;color:var(--muted);margin:0 0 14px}
 .alts{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px}
-.alts button{font-size:.8rem;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);cursor:pointer}
+.alts button{font-size:.78rem;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer}
 /* overall grade */
 .overall{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.seal{flex:none;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,var(--c1),var(--c2));color:var(--ink2);box-shadow:0 10px 30px -10px var(--c2),inset 0 0 0 5px rgba(255,255,255,.18);position:relative}
-.seal::after{content:"";position:absolute;inset:9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45)}
-.seal b{display:block;font-size:2.7rem;line-height:1;font-weight:800;letter-spacing:-.03em}
-.seal span{font-size:.8rem;font-weight:700;opacity:.85}
-.overall .desc{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;color:var(--solid)}
-.overall .sub{color:var(--muted);font-size:.92rem;margin-top:2px}
+.seal{flex:none;width:124px;height:124px;border-radius:50%;display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,var(--c1),var(--c2));color:var(--ink2);box-shadow:0 12px 28px -14px var(--c2),inset 0 0 0 4px var(--ring,rgba(255,255,255,.16));position:relative}
+.seal::after{content:"";position:absolute;inset:9px;border-radius:50%;border:1.5px solid var(--ring,rgba(255,255,255,.45));opacity:.7}
+.seal b{display:block;font-size:2.5rem;line-height:1;font-weight:750;letter-spacing:-.04em}
+.seal span{font-size:.76rem;font-weight:650;opacity:.85}
+.overall .desc{font-size:1.35rem;font-weight:700;letter-spacing:-.025em}
+.overall .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(145deg,var(--c1),var(--c2));margin-right:8px;vertical-align:1px;box-shadow:0 0 0 1.5px var(--ring,transparent)}
+.overall .sub{color:var(--muted);font-size:.9rem;margin-top:2px}
+.range{display:inline-block;margin-top:8px;font-size:.84rem;font-weight:600;padding:4px 10px;border-radius:8px;background:color-mix(in srgb,var(--warn) 12%,transparent);color:var(--warn)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.split .box{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface2)}
-.split .box .k{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.split .box .v{font-size:1.6rem;font-weight:800;color:var(--solid);letter-spacing:-.02em}
-.split .box .v small{font-size:.9rem;color:var(--muted);font-weight:600}
-.split .box .s{font-size:.84rem;color:var(--muted)}
+.split .box{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.split .box .k{font-size:.74rem;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.split .box .v{font-size:1.5rem;font-weight:700;letter-spacing:-.03em}
+.split .box .v small{font-size:.86rem;color:var(--muted);font-weight:600}
+.split .box .s{font-size:.82rem;color:var(--muted)}
 .scale{margin-top:20px}
 .scale .bar{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;position:relative}
-.scale .seg{height:12px;border-radius:3px}
-.scale .nums{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;font-size:.7rem;color:var(--muted);text-align:center;margin-top:4px}
-.scale .mark{position:absolute;top:-9px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid var(--text);transform:translateX(-7px)}
-.explain{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--surface2);font-size:.9rem}
+.scale .seg{height:10px;border-radius:3px}
+.scale .nums{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;font-size:.68rem;color:var(--muted);text-align:center;margin-top:4px}
+.scale .mark{position:absolute;top:-9px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--text);transform:translateX(-6px)}
+.explain{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--surface2);font-size:.88rem}
 .explain p{margin:0 0 4px}.explain p:last-child{margin:0}
 /* criteria */
 .bars{display:grid;gap:11px;margin-top:16px}
-.bar-row .r{display:flex;justify-content:space-between;font-size:.86rem;gap:10px}
+.bar-row .r{display:flex;justify-content:space-between;font-size:.85rem;gap:10px}
 .bar-row .r span:first-child{font-weight:600}
-.bar-row .note{font-size:.8rem;color:var(--muted)}
-.track{height:7px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:4px}
+.bar-row .note{font-size:.79rem;color:var(--muted)}
+.track{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:4px}
 .fill{height:100%;border-radius:6px}
-h3{font-size:.95rem;margin:20px 0 6px}
+h3{font-size:.92rem;margin:20px 0 6px}
 ul.clean{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-ul.clean li{font-size:.9rem;padding:8px 10px;border-radius:10px;background:var(--surface2);display:flex;gap:8px;align-items:flex-start}
-.sev{flex:none;font-size:.7rem;font-weight:800;padding:2px 7px;border-radius:6px;text-transform:uppercase;letter-spacing:.03em}
-.sev.Minor{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
-.sev.Moderate{background:color-mix(in srgb,#ea580c 18%,transparent);color:#ea580c}
-.sev.Major{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
-.ph{flex:none;font-size:.75rem;color:var(--muted);margin-left:auto}
+ul.clean li{font-size:.88rem;padding:8px 10px;border-radius:10px;background:var(--surface2);display:flex;gap:8px;align-items:flex-start}
+.sev{flex:none;font-size:.68rem;font-weight:750;padding:2px 7px;border-radius:6px;text-transform:uppercase;letter-spacing:.03em}
+.sev.Minor,.sev.Fair{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.sev.Moderate{background:color-mix(in srgb,#ea580c 16%,transparent);color:#ea580c}
+.sev.Major,.sev.Poor{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.sev.Good{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.ph{flex:none;font-size:.74rem;color:var(--muted);margin-left:auto}
 .legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
-.legend div{font-size:.8rem;border-radius:10px;padding:8px 10px;background:var(--surface2)}
-.legend b{display:block;font-size:.82rem}
+.legend div{font-size:.79rem;border-radius:10px;padding:8px 10px;background:var(--surface2)}
+.legend b{display:block;font-size:.8rem}
 /* tests */
 .tests{display:grid;gap:10px}
-.test{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.test{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .test.passed{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
 .test.failed{border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}
 .test .t-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
-.test .name{font-weight:700;font-size:.95rem}
-.test .how{font-size:.84rem;color:var(--muted);margin-top:2px}
-.test .ev{font-size:.82rem;margin-top:8px;padding:6px 9px;border-radius:8px;background:var(--surface2)}
+.test .name{font-weight:650;font-size:.93rem}
+.test .how{font-size:.83rem;color:var(--muted);margin-top:2px}
+.test .ev{font-size:.81rem;margin-top:8px;padding:6px 9px;border-radius:8px;background:var(--surface2)}
 .seg3{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
-.seg3 button{border:0;background:transparent;padding:7px 11px;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--muted)}
+.seg3 button{border:0;background:transparent;padding:7px 11px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--muted)}
 .seg3 button+button{border-left:1px solid var(--line)}
 .seg3 button[aria-checked="true"][data-v="passed"]{background:var(--ok);color:#fff}
 .seg3 button[aria-checked="true"][data-v="failed"]{background:var(--bad);color:#fff}
-.seg3 button[aria-checked="true"][data-v="untested"]{background:var(--line);color:var(--text)}
-.progressbar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 14px}
-.progressbar div{height:100%;background:var(--ok)}
+.seg3 button[aria-checked="true"][data-v="untested"]{background:var(--ink);color:var(--ink-text)}
+.progressbar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 14px}
+.progressbar div{height:100%;background:var(--ink)}
 .addtest{display:flex;gap:8px;margin-top:12px}
 .addtest input{flex:1}
 /* watermark */
 .layouts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
-.layouts button{border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:10px 6px;cursor:pointer;font-size:.8rem;font-weight:600;text-align:center}
-.layouts button[aria-checked="true"]{border:2px solid var(--gold);padding:9px 5px}
-.layouts svg{display:block;width:100%;height:44px;margin-bottom:6px}
-.opts{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-size:.9rem}
+.layouts button{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 6px;cursor:pointer;font-size:.78rem;font-weight:600;text-align:center}
+.layouts button[aria-checked="true"]{border:2px solid var(--ink);padding:9px 5px}
+.layouts svg{display:block;width:100%;height:42px;margin-bottom:6px}
+.opts{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-size:.88rem}
 .opts select{width:auto;padding:8px 10px}
 .opts label{display:flex;align-items:center;gap:6px;margin:0;font-weight:500}
+.hold{border-radius:12px;padding:16px;background:var(--surface2);font-size:.9rem;margin-bottom:14px}
+.hold p{margin:0 0 10px}
 .previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.pv{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface2)}
-.pv button.img{display:block;width:100%;border:0;padding:0;background:#000;cursor:zoom-in}
+.pv{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pv button.img{display:block;width:100%;border:0;padding:0;background:var(--surface2);cursor:zoom-in}
 .pv img{display:block;width:100%;height:220px;object-fit:contain}
-.pv .row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font-size:.84rem;gap:8px}
+.pv .row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font-size:.83rem;gap:8px}
 .dl-all{margin-top:16px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
 .modal-inner{max-width:100%;max-height:100%;display:flex;flex-direction:column;gap:12px;align-items:center}
 .modal img{max-width:100%;max-height:calc(100vh - 120px);border-radius:8px}
 .modal .acts{display:flex;gap:10px}
-.modal .acts button{padding:10px 18px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+.modal .acts button{padding:10px 18px;border-radius:10px;border:0;font-weight:650;cursor:pointer}
 .restart{display:block;margin:10px auto 0}
-.foot{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
-@media (max-width:560px){.grid2,.split{grid-template-columns:1fr}.layouts{grid-template-columns:repeat(2,1fr)}.legend{grid-template-columns:1fr}.top .tag{display:none}}
+.foot{color:var(--muted);font-size:.78rem;text-align:center;margin-top:24px}
+@media (max-width:560px){.grid2,.split,.guide .in{grid-template-columns:1fr}.layouts{grid-template-columns:repeat(2,1fr)}.legend{grid-template-columns:1fr}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9E08B"/><stop offset="1" stop-color="#C9972B"/></linearGradient></defs><circle cx="16" cy="16" r="15" fill="url(#lg)"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/><path d="M10.5 16.5l3.6 3.6 7.4-7.6" fill="none" stroke="#3B2A00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.2" fill="none" stroke="var(--bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     GradeIt
   </div>
-  <span class="tag">AI condition grading for resale</span>
 </header>
 
 <main>
-  <section class="hero">
-    <h1>Grade any second-hand item, then list it with a professional grading label.</h1>
-    <p>Upload photos. GradeIt identifies the item, grades how it looks from 0 to 10, gives you a checklist to test how it works, and creates graded photos for Vinted and other marketplaces.</p>
-  </section>
-
-  <ol class="steps" id="steps" aria-label="Progress">
-    <li>1 · Upload</li><li>2 · Identify</li><li>3 · Condition</li><li>4 · Function tests</li><li>5 · Graded photos</li>
-  </ol>
+  <h1>Grade any second-hand item.</h1>
 
   <!-- 1. Upload -->
   <section class="card" id="upload-card">
-    <h2>1. Upload photos</h2>
-    <p class="lead">Use good light and show every side, close-ups of any marks, labels or model numbers. Up to 8 photos.</p>
     <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add photos">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>
-      <b>Drop photos here</b>or tap to choose
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+      <b>Upload photos</b>Drop them here or tap to choose · up to 8
     </div>
     <input id="file" type="file" accept="image/*" multiple hidden>
     <div class="thumbs" id="thumbs"></div>
     <div class="count" id="count"></div>
-    <div class="field" style="margin-top:16px">
-      <label for="desc">Short description <span style="font-weight:400;color:var(--muted)">(optional – helps if the item is hard to recognise)</span></label>
-      <textarea id="desc" maxlength="400" placeholder="e.g. iPhone 13, 128 GB, blue – or – vintage leather handbag, 1990s"></textarea>
+    <div class="warnbox" id="photo-warn" hidden></div>
+    <div class="field" style="margin:16px 0">
+      <label for="desc" class="sr">Short description (optional)</label>
+      <input id="desc" type="text" maxlength="400" placeholder="Optional: short description, e.g. iPhone 3GS, 16 GB">
     </div>
     <button class="primary" id="analyse" disabled>Analyse item</button>
     <div class="progress" id="progress" hidden><div class="spin" aria-hidden="true"></div><span id="progress-text">Analysing…</span></div>
     <div class="err" id="err" role="alert" hidden></div>
   </section>
 
+  <!-- Instructions -->
+  <details class="guide" id="guide" open>
+    <summary>How to get an accurate grade</summary>
+    <div class="in">
+      <div>
+        <h3>Taking photos</h3>
+        <ul>
+          <li>Get close: fill the frame with the item.</li>
+          <li>Light from the side shows scratches. Avoid direct reflections on shiny surfaces.</li>
+          <li>Show every side, plus close-ups of any marks or damage.</li>
+          <li>Include labels, model numbers or serial plates.</li>
+          <li>Use full-size photos (not screenshots or small copies).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>How it works</h3>
+        <ol>
+          <li>The AI identifies the item. Correct it if needed.</li>
+          <li>It grades how the item looks, from 0 to 10.</li>
+          <li>For items that work (phones, tools…), you do the tests and mark each one.</li>
+          <li>Download your photos with a grading label.</li>
+        </ol>
+      </div>
+    </div>
+  </details>
+
   <div id="results" hidden>
     <!-- 2. Product -->
     <section class="card" id="product-card">
-      <div class="h-row"><h2>2. Product</h2><span class="chip" id="id-conf"></span></div>
+      <div class="h-row"><h2>Product</h2><span class="chip" id="id-conf"></span></div>
       <p class="lead">Identified automatically. Correct anything that's wrong.</p>
       <div class="alert" id="id-alert" hidden></div>
       <p class="notes" id="id-notes"></p>
@@ -202,29 +237,32 @@ ul.clean li{font-size:.9rem;padding:8px 10px;border-radius:10px;background:var(-
     <!-- Overall -->
     <section class="card" id="grade-card" aria-live="polite"></section>
 
-    <!-- 3. Physical -->
+    <!-- Physical -->
     <section class="card" id="physical-card"></section>
 
-    <!-- 4. Functional -->
+    <!-- Functional -->
     <section class="card" id="functional-card"></section>
 
-    <!-- 5. Graded photos -->
+    <!-- Graded photos -->
     <section class="card" id="photos-card">
-      <h2>5. Graded photos</h2>
+      <h2>Graded photos</h2>
       <p class="lead">New images with your grading label. Your original photos are not changed.</p>
-      <div class="layouts" id="layouts" role="radiogroup" aria-label="Label layout"></div>
-      <div class="opts">
-        <label id="pos-wrap">Label position
-          <select id="pos">
-            <option value="auto">Auto (avoid the product)</option>
-            <option value="top-left">Top left</option><option value="top-right">Top right</option>
-            <option value="bottom-left">Bottom left</option><option value="bottom-right">Bottom right</option>
-          </select>
-        </label>
-        <label><input type="checkbox" id="show-name" checked> Show product name</label>
+      <div class="hold" id="hold" hidden></div>
+      <div id="wm-tools">
+        <div class="layouts" id="layouts" role="radiogroup" aria-label="Label layout"></div>
+        <div class="opts">
+          <label id="pos-wrap">Label position
+            <select id="pos">
+              <option value="auto">Auto (avoid the product)</option>
+              <option value="top-left">Top left</option><option value="top-right">Top right</option>
+              <option value="bottom-left">Bottom left</option><option value="bottom-right">Bottom right</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="show-name" checked> Show product name</label>
+        </div>
+        <div class="previews" id="previews"></div>
+        <button class="primary dl-all" id="dl-all">Download all graded photos</button>
       </div>
-      <div class="previews" id="previews"></div>
-      <button class="primary dl-all" id="dl-all">Download all graded photos</button>
     </section>
 
     <button class="secondary restart" id="restart">Start over with a new item</button>
@@ -252,59 +290,87 @@ const EXPORT_MAX_SIDE = 5000;   // full-quality download limit (keeps phones fro
 const PREVIEW_MAX_SIDE = 1100;
 
 // ---------- grade colours (0-10) ----------
+// 10 is a premium black label with a gold ring and gold numbers, so it can't be confused with 5 (yellow).
 const TIERS = [
-  { desc: 'Unusable',                     c1: '#A1A1AA', c2: '#5F5F68', ink: '#FFFFFF', solid: '#6B6B74' },
-  { desc: 'Heavily Damaged',              c1: '#9F1D24', c2: '#6E0F14', ink: '#FFFFFF', solid: '#8E1A20' },
-  { desc: 'Very Poor Condition',          c1: '#EF4444', c2: '#C21F1F', ink: '#FFFFFF', solid: '#D02B2B' },
-  { desc: 'Poor Condition',               c1: '#D9530F', c2: '#9F3608', ink: '#FFFFFF', solid: '#C2410C' },
-  { desc: 'Noticeable Wear',              c1: '#FB8A2E', c2: '#E8640C', ink: '#FFFFFF', solid: '#E8690F' },
-  { desc: 'Average Condition',            c1: '#FBD13D', c2: '#E3A80B', ink: '#3A2A00', solid: '#C99405' },
-  { desc: 'Acceptable Condition',         c1: '#A7DB6A', c2: '#6DB33F', ink: '#173300', solid: '#5C9E32' },
-  { desc: 'Good Condition',               c1: '#1FC1AE', c2: '#0E7F75', ink: '#FFFFFF', solid: '#0F8F84' },
-  { desc: 'Very Good Condition',          c1: '#4C8DF6', c2: '#1D4ED8', ink: '#FFFFFF', solid: '#2563EB' },
-  { desc: 'Excellent Condition',          c1: '#19C48A', c2: '#047857', ink: '#FFFFFF', solid: '#059669' },
-  { desc: 'Like New',                     c1: '#FBE7A1', c2: '#C9972B', ink: '#3B2A00', solid: '#B8861F', gold: true }
+  { desc: 'Unusable',             c1: '#B4B4BB', c2: '#6B6B73', ink: '#FFFFFF' },
+  { desc: 'Heavily Damaged',      c1: '#8A1C1C', c2: '#4C0A0A', ink: '#FFFFFF' },
+  { desc: 'Very Poor Condition',  c1: '#F05252', c2: '#B91C1C', ink: '#FFFFFF' },
+  { desc: 'Poor Condition',       c1: '#D4541A', c2: '#93330C', ink: '#FFFFFF' },
+  { desc: 'Noticeable Wear',      c1: '#FF9A3D', c2: '#EA6A0A', ink: '#FFFFFF' },
+  { desc: 'Average Condition',    c1: '#FFE45C', c2: '#F2C200', ink: '#3A2E00' },
+  { desc: 'Acceptable Condition', c1: '#B6E36B', c2: '#72B52E', ink: '#1B3300' },
+  { desc: 'Good Condition',       c1: '#22C7D9', c2: '#0B7C93', ink: '#FFFFFF' },
+  { desc: 'Very Good Condition',  c1: '#5B8DEF', c2: '#2347C5', ink: '#FFFFFF' },
+  { desc: 'Excellent Condition',  c1: '#1DC98A', c2: '#05794F', ink: '#FFFFFF' },
+  { desc: 'Like New',             c1: '#3A3A40', c2: '#0B0B0D', ink: '#F2CF72', ring: '#D8B25A', premium: true }
 ];
 const clamp10 = n => Math.max(0, Math.min(10, Math.round((Number(n) || 0) * 10) / 10));
 const fmt = n => clamp10(n).toFixed(1).replace(/\.0$/, '');
-const tierOf = n => TIERS[Math.floor(clamp10(n))]; // rounds down: 8.9 is "Very Good", only a true 10 is gold
+const tierOf = n => TIERS[Math.floor(clamp10(n))]; // rounds down: 8.9 is "Very Good", only a true 10 is "Like New"
 
 // ---------- state ----------
-let photos = [];          // {file, url, img}
+let photos = [];          // {file, url, img, w, h, analysed}
 let analysis = null;      // what the server returned
 let tests = [];           // {name, how, critical, evidence, status: 'passed'|'failed'|'untested', custom}
 let functionalOn = false; // does this product get functional tests?
 let gradeId = '', gradeDate = '';
 let layout = 'strip';
 let lastAnalysedKey = '';
+let provisionalOk = false; // user chose to create labels even though the photos are unclear
+const MIN_SIDE = 1200;     // photos smaller than this are too small to show fine scratches
 
 // ---------- 1. upload ----------
+function photoQuality(i) { return analysis?.photos?.find(x => x.photo === i + 1); }
 function renderThumbs() {
   const t = $('thumbs'); t.textContent = '';
-  const locked = !!analysis;
+  const newCount = photos.filter(p => !p.analysed).length;
   photos.forEach((p, i) => {
     const d = document.createElement('div'); d.className = 'thumb';
     const im = document.createElement('img'); im.src = p.url; im.alt = `Photo ${i + 1}`;
     const n = document.createElement('span'); n.className = 'n'; n.textContent = i + 1;
     d.append(im, n);
-    if (!locked) {
+    const q = p.analysed ? photoQuality(i) : null;
+    let badge = null;
+    if (p.small) badge = ['lowres', 'Too small'];
+    else if (q && q.quality !== 'Good') badge = [q.quality, q.quality === 'Poor' ? 'Unclear' : 'Fair'];
+    else if (analysis && !p.analysed) badge = ['new', 'New'];
+    if (badge) { const s = document.createElement('span'); s.className = 'q ' + badge[0]; s.textContent = badge[1]; if (q?.issue) s.title = q.issue; d.append(s); }
+    if (!p.analysed) { // photos already graded can't be removed (the grade refers to them)
       const b = document.createElement('button'); b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', `Remove photo ${i + 1}`);
       b.onclick = () => { URL.revokeObjectURL(p.url); photos.splice(i, 1); renderThumbs(); };
       d.append(b);
     }
     t.append(d);
   });
-  $('count').textContent = photos.length ? `${photos.length} of ${MAX_PHOTOS} photos` + (locked ? ' · start over to change photos' : '') : '';
-  $('analyse').disabled = !photos.length || locked;
-  $('analyse').hidden = locked;
-  $('drop').hidden = locked;
+  $('count').textContent = photos.length ? `${photos.length} of ${MAX_PHOTOS} photos` : '';
+  $('analyse').hidden = !!analysis && !newCount;
+  $('analyse').disabled = !newCount;
+  $('analyse').textContent = analysis ? `Re-analyse with ${newCount} new photo${newCount === 1 ? '' : 's'}` : 'Analyse item';
+  $('drop').hidden = photos.length >= MAX_PHOTOS;
+  $('drop').classList.toggle('small', photos.length > 0);
+  $('drop').querySelector('b').textContent = photos.length ? '+ Add more photos' : 'Upload photos';
+  renderPhotoWarnings();
+}
+// Warn about photos that are too small (checked here) or unclear (judged by the AI).
+function renderPhotoWarnings() {
+  const box = $('photo-warn'); box.textContent = '';
+  const lines = [];
+  photos.forEach((p, i) => {
+    if (p.small) lines.push(`Photo ${i + 1} is only ${p.w} × ${p.h} pixels – too small to show scratches. Use the original photo from your camera.`);
+    else { const q = p.analysed ? photoQuality(i) : null; if (q && q.quality !== 'Good' && q.issue) lines.push(`Photo ${i + 1}: ${q.issue}`); }
+  });
+  lines.forEach(l => { const e = document.createElement('p'); e.textContent = '⚠ ' + l; box.append(e); });
+  if (lines.length && analysis && gradeNow().uncertain) { const e = document.createElement('p'); e.textContent = 'Add better photos above and press "Re-analyse".'; e.style.fontWeight = '600'; box.append(e); }
+  box.hidden = !lines.length;
 }
 function addFiles(list) {
   let skipped = 0;
   for (const f of list) {
     if (!f.type.startsWith('image/')) continue;
     if (photos.length >= MAX_PHOTOS) { skipped++; continue; }
-    photos.push({ file: f, url: URL.createObjectURL(f), img: null });
+    const p = { file: f, url: URL.createObjectURL(f), img: null, analysed: false };
+    photos.push(p);
+    loadImg(p).then(img => { p.w = img.naturalWidth; p.h = img.naturalHeight; p.small = Math.max(p.w, p.h) < MIN_SIDE; renderThumbs(); }).catch(() => {});
   }
   renderThumbs();
   showError(skipped ? `Only ${MAX_PHOTOS} photos can be graded at once; ${skipped} not added.` : '');
@@ -327,14 +393,23 @@ function loadImg(p) {
     img.src = p.url;
   });
 }
-// Small copy for the AI (the original stays untouched for the graded image).
-async function smallJpeg(p) {
+// Copy for the AI (the original stays untouched for the graded image).
+// 1568 px is the most detail Claude uses; fine scratches survive at this size.
+async function jpegFor(p, max, q) {
   const img = await loadImg(p);
-  const s = Math.min(1, 1024 / Math.max(img.naturalWidth, img.naturalHeight));
+  const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
   const c = document.createElement('canvas');
   c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  return c.toDataURL('image/jpeg', 0.8).split(',')[1];
+  return c.toDataURL('image/jpeg', q).split(',')[1];
+}
+// Keep the upload under the hosting limit (about 4.5 MB) by stepping down only if needed.
+async function prepareImages() {
+  for (const [max, q] of [[1568, .86], [1400, .8], [1200, .75], [1024, .72]]) {
+    const imgs = await Promise.all(photos.map(p => jpegFor(p, max, q)));
+    if (imgs.reduce((n, x) => n + x.length, 0) < 3_600_000) return imgs;
+  }
+  throw new Error('The photos are too large together. Remove one and try again.');
 }
 
 // ---------- calling the server ----------
@@ -346,14 +421,15 @@ async function analyse(withCorrections) {
   let si = 0; $('progress-text').textContent = steps[0];
   const tick = setInterval(() => { si = Math.min(steps.length - 1, si + 1); $('progress-text').textContent = steps[si]; }, 6000);
   try {
-    const images = await Promise.all(photos.map(smallJpeg));
+    const sentCount = photos.length;
+    const images = await prepareImages();
     const body = { images, description: $('desc').value.trim() };
-    if (withCorrections) body.corrections = currentFields();
+    if (withCorrections && analysis) body.corrections = currentFields();
     const res = await fetch('/api/grade', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     let data;
     try { data = await res.json(); } catch { throw new Error(res.status === 413 ? 'The photos are too large together. Remove one and try again.' : 'Something went wrong. Please try again.'); }
     if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
-    applyAnalysis(data);
+    applyAnalysis(data, sentCount);
   } catch (e) {
     showError(e.message || 'Something went wrong. Please try again.');
     if (!analysis) $('upload-card').scrollIntoView({ behavior: 'smooth' });
@@ -364,11 +440,14 @@ async function analyse(withCorrections) {
     $('reanalyse').disabled = !analysis || !fieldsChanged();
   }
 }
-$('analyse').onclick = () => analyse(false);
+$('analyse').onclick = () => analyse(!!analysis); // after a first analysis, keep the user's corrections
 $('reanalyse').onclick = () => analyse(true);
 
-function applyAnalysis(data) {
+function applyAnalysis(data, sentCount) {
   const first = !analysis;
+  photos.slice(0, sentCount).forEach(p => { p.analysed = true; });
+  provisionalOk = false;
+  $('guide').open = false;
   const oldStatus = Object.fromEntries(tests.map(t => [t.name.toLowerCase(), t.status]));
   const custom = tests.filter(t => t.custom);
   analysis = data;
@@ -457,8 +536,17 @@ function functionalResult() {
   };
 }
 function gradeNow() {
-  const P = clamp10(analysis.physical.score);
+  const p = analysis.physical;
+  const P = clamp10(p.score);
   const fr = functionalResult();
+  const main = combine(P, fr);
+  // Likely range: the same calculation at the low and high end of the physical range.
+  const lo = Math.min(P, clamp10(p.score_low ?? P)), hi = Math.max(P, clamp10(p.score_high ?? P));
+  const low = combine(lo, fr).overall, high = combine(hi, fr).overall;
+  const uncertain = p.confidence === 'Low' || hi - lo >= 2;
+  return { ...main, P, fr, low, high, uncertain, tier: tierOf(main.overall) };
+}
+function combine(P, fr) {
   let overall = P, status, verify, lines = [];
   if (!fr) {
     status = 'physical'; verify = 'Visual inspection';
@@ -487,14 +575,15 @@ function gradeNow() {
       verify = fr.failed ? `Function tested · ${fr.failed} failed` : 'Function verified';
     }
   }
-  overall = clamp10(overall);
-  return { overall, P, fr, status, verify, lines, tier: tierOf(overall) };
+  return { overall: clamp10(overall), status, verify, lines };
 }
+const rangeText = g => fmt(g.low) === fmt(g.high) ? fmt(g.low) : `${fmt(g.low)}–${fmt(g.high)}`;
 
 // ---------- overall card ----------
 function setTierVars(el, t) {
   el.style.setProperty('--c1', t.c1); el.style.setProperty('--c2', t.c2);
-  el.style.setProperty('--ink2', t.ink); el.style.setProperty('--solid', t.solid);
+  el.style.setProperty('--ink2', t.ink);
+  if (t.ring) el.style.setProperty('--ring', t.ring); else el.style.removeProperty('--ring');
 }
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
@@ -508,21 +597,21 @@ function renderGrade() {
   si.append(el('b', null, fmt(g.overall)), el('span', null, 'out of 10'));
   seal.append(si);
   const t = el('div');
-  t.append(el('div', 'desc', g.tier.desc), el('div', 'sub', `${currentFields().product_name || 'Item'} · ${g.verify}`));
+  const d = el('div', 'desc'); d.append(el('span', 'dot'), g.tier.desc);
+  t.append(d, el('div', 'sub', `${currentFields().product_name || 'Item'} · ${g.verify}`));
+  if (g.uncertain) t.append(el('div', 'range', `Uncertain – likely ${rangeText(g)} · photos not clear enough`));
   row.append(seal, t);
   box.append(h, row);
 
   const split = el('div', 'split');
-  const pBox = el('div', 'box'); setTierVars(pBox, tierOf(g.P));
+  const pBox = el('div', 'box');
   pBox.append(el('div', 'k', 'Physical condition'));
   const pv = el('div', 'v', fmt(g.P)); pv.append(el('small', null, ' /10')); pBox.append(pv, el('div', 's', 'How it looks – from your photos'));
   const fBox = el('div', 'box');
   fBox.append(el('div', 'k', 'Functional condition'));
-  fBox.style.setProperty('--solid', 'var(--muted)');
   if (!g.fr) { fBox.append(el('div', 'v', '—'), el('div', 's', 'Not applicable for this item')); }
   else if (g.fr.score == null) { fBox.append(el('div', 'v', '—'), el('div', 's', `Not verified · 0 of ${g.fr.total} tests done`)); }
   else {
-    setTierVars(fBox, tierOf(g.fr.score));
     const fv = el('div', 'v', fmt(g.fr.score)); fv.append(el('small', null, ' /10'));
     fBox.append(fv, el('div', 's', `How it works – ${g.fr.tested} of ${g.fr.total} tests done`));
   }
@@ -551,14 +640,27 @@ function renderPhysical() {
   const box = $('physical-card'); box.textContent = '';
   const t = tierOf(p.score);
   const head = el('div', 'h-row');
-  const h = el('h2', null, '3. Physical condition');
-  const sc = el('span', 'chip', `${fmt(p.score)}/10 · ${t.desc}`); sc.style.color = t.solid;
+  const h = el('h2', null, 'Physical condition');
+  const sc = el('span', 'chip ' + p.confidence.toLowerCase(), `${fmt(p.score)}/10 · ${p.confidence} confidence`);
   head.append(h, sc);
   box.append(head, el('p', 'lead', p.summary));
   const ex = el('div', 'explain'); ex.style.marginTop = '0';
   ex.append(el('p', null, p.explanation));
-  const c = el('p', null, `How sure: ${p.confidence} – ${p.confidence_reason}`); c.style.color = 'var(--muted)'; ex.append(c);
+  const lo = clamp10(p.score_low ?? p.score), hi = clamp10(p.score_high ?? p.score);
+  const c = el('p', null, `How sure: ${p.confidence} – ${p.confidence_reason}` + (hi > lo ? ` Likely range: ${fmt(lo)}–${fmt(hi)}.` : ''));
+  c.style.color = 'var(--muted)'; ex.append(c);
   box.append(ex);
+
+  // Photo quality, photo by photo
+  if (analysis.photos?.length) {
+    box.append(el('h3', null, 'Photo quality'));
+    const ql = el('ul', 'clean');
+    analysis.photos.forEach(q => {
+      const li = el('li'); li.append(el('span', 'sev ' + q.quality, q.quality), el('span', null, (q.shows ? q.shows + '. ' : '') + (q.issue || (q.surface_detail_visible ? 'Sharp enough to see scratches.' : ''))));
+      li.append(el('span', 'ph', 'Photo ' + q.photo)); ql.append(li);
+    });
+    box.append(ql);
+  }
 
   const bars = el('div', 'bars');
   for (const [k, label] of Object.entries(CRIT_LABELS)) {
@@ -600,7 +702,7 @@ function renderPhysical() {
 // ---------- 4. functional card ----------
 function renderFunctional() {
   const box = $('functional-card'); box.textContent = '';
-  box.append(el('h2', null, '4. Functional tests'));
+  box.append(el('h2', null, 'Functional tests'));
   if (!functionalOn) {
     box.append(el('p', 'lead', analysis.functional?.reason || 'This item has no working parts, so only the physical condition is graded.'));
     const b = el('button', 'linkbtn', 'This item has working parts – add a test');
@@ -655,18 +757,11 @@ function renderFunctional() {
   add.append(inp, ab); box.append(add);
 }
 function onTestsChanged(focusIndex) {
-  renderFunctional(); renderGrade(); renderSteps(); schedulePreviews();
+  renderFunctional(); renderGrade(); schedulePreviews();
   if (focusIndex != null) {
     const groups = document.querySelectorAll('#functional-card .seg3');
     groups[focusIndex]?.querySelector('[aria-checked="true"]')?.focus();
   }
-}
-
-function renderSteps() {
-  const items = $('steps').children;
-  const fr = analysis ? functionalResult() : null;
-  const done = [photos.length > 0, !!analysis, !!analysis, !!analysis && (!fr || fr.tested === fr.total), !!analysis];
-  [...items].forEach((li, i) => li.classList.toggle('done', done[i]));
 }
 
 // ---------- 5. watermark ----------
@@ -711,13 +806,14 @@ function drawSeal(ctx, cx, cy, r, g) {
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.fillStyle = grad(ctx, cx - r, cy - r, 2 * r, 2 * r, t); ctx.fill();
-  if (t.gold) { // soft shine for 10/10
+  if (t.premium) { // 10/10: gold outer ring and a soft sheen on the black
     const sh = ctx.createRadialGradient(cx - r * .35, cy - r * .45, r * .05, cx - r * .35, cy - r * .45, r * 1.1);
-    sh.addColorStop(0, 'rgba(255,255,255,.75)'); sh.addColorStop(.5, 'rgba(255,255,255,.08)'); sh.addColorStop(1, 'rgba(255,255,255,0)');
+    sh.addColorStop(0, 'rgba(255,255,255,.22)'); sh.addColorStop(.6, 'rgba(255,255,255,0)');
     ctx.fillStyle = sh; ctx.fill();
+    ctx.strokeStyle = t.ring; ctx.lineWidth = Math.max(1.5, r * .08); ctx.stroke();
   }
   ctx.beginPath(); ctx.arc(cx, cy, r * .84, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = Math.max(1, r * .045); ctx.stroke();
+  ctx.strokeStyle = t.ring || 'rgba(255,255,255,.55)'; ctx.lineWidth = Math.max(1, r * .045); ctx.stroke();
   ctx.fillStyle = t.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   ctx.font = font(r * .74, 800); spaced(ctx, '0px');
   ctx.fillText(fmt(g.overall), cx, cy + r * .2);
@@ -725,12 +821,16 @@ function drawSeal(ctx, cx, cy, r, g) {
   ctx.fillText('/ 10', cx, cy + r * .55);
   ctx.restore();
 }
+// Small caps line on the label; says PROVISIONAL when the photos were not clear enough.
+const caps = (g, text) => g.uncertain ? text.replace('AI ', 'PROVISIONAL AI ') : text;
+const accent = t => t.ring || t.c1; // colour for thin lines and highlights on dark labels
 function labelLines(g) {
   const fields = currentFields();
   const fr = g.fr;
-  const detail = !fr ? `Physical ${fmt(g.P)}/10 · visual inspection`
+  let detail = !fr ? `Physical ${fmt(g.P)}/10 · visual inspection`
     : fr.score == null ? `Physical ${fmt(g.P)} · Function not verified`
     : `Physical ${fmt(g.P)} · Function ${fmt(fr.score)}`;
+  if (g.uncertain) detail = `Likely ${rangeText(g)} · ` + detail;
   const verifyIcon = g.status === 'verified' ? '✓ ' : g.status === 'partial' ? '◐ ' : g.status === 'unverified' ? '? ' : g.status === 'tested' ? '! ' : '👁 ';
   return { name: $('show-name').checked ? fields.product_name : '', detail, verify: (verifyIcon + g.verify).toUpperCase() };
 }
@@ -752,7 +852,7 @@ async function renderGraded(p, index, maxSide) {
     ctx.drawImage(img, 0, 0, W, H);
     const bg = ctx.createLinearGradient(0, H, 0, H + band); bg.addColorStop(0, '#1A1B21'); bg.addColorStop(1, '#0D0E12');
     ctx.fillStyle = bg; ctx.fillRect(0, H, W, band);
-    ctx.fillStyle = grad(ctx, 0, H, W, 0, t); ctx.fillRect(0, H, W, Math.max(2, .7 * u));
+    ctx.fillStyle = t.ring || grad(ctx, 0, H, W, 0, t); ctx.fillRect(0, H, W, Math.max(2, .7 * u));
     const pad = 4 * u, r = band * .34;
     drawSeal(ctx, pad + r, H + band / 2 + .35 * u, r, g);
     const x = pad * 1.6 + 2 * r;
@@ -761,7 +861,7 @@ async function renderGraded(p, index, maxSide) {
     const ys = L.name ? [.27, .53, .73, .91] : [.33, .62, .85];
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = 'rgba(255,255,255,.62)'; spaced(ctx, `${.32 * u}px`);
-    ctx.fillText(fitText(ctx, 'GRADEIT · AI CONDITION GRADE', textW, 1.75 * u, 700), x, H + band * ys[0]);
+    ctx.fillText(fitText(ctx, caps(g, 'GRADEIT · AI CONDITION GRADE'), textW, 1.75 * u, 700), x, H + band * ys[0]);
     spaced(ctx, '0px'); ctx.fillStyle = '#fff';
     ctx.fillText(fitText(ctx, t.desc, textW, 3.7 * u, 800), x, H + band * ys[1]);
     ctx.fillStyle = 'rgba(255,255,255,.82)';
@@ -770,7 +870,7 @@ async function renderGraded(p, index, maxSide) {
     if (rightW) {
       const rx = W - pad;
       ctx.textAlign = 'right';
-      ctx.fillStyle = t.c1; spaced(ctx, `${.2 * u}px`);
+      ctx.fillStyle = accent(t); spaced(ctx, `${.2 * u}px`);
       ctx.fillText(fitText(ctx, L.verify, rightW, 1.8 * u, 800), rx, H + band * .4);
       spaced(ctx, `${.25 * u}px`); ctx.fillStyle = 'rgba(255,255,255,.55)';
       ctx.fillText(fitText(ctx, `${gradeId} · ${gradeDate}`, rightW, 1.55 * u, 600), rx, H + band * .62);
@@ -781,7 +881,7 @@ async function renderGraded(p, index, maxSide) {
     const b = Math.round(2.4 * u), panel = Math.round(15 * u);
     c.width = W + 2 * b; c.height = H + b + panel;
     ctx.fillStyle = grad(ctx, 0, 0, c.width, c.height, t); ctx.fillRect(0, 0, c.width, c.height);
-    if (t.gold) { const sh = ctx.createLinearGradient(0, 0, c.width, c.height); sh.addColorStop(0, 'rgba(255,255,255,.35)'); sh.addColorStop(.45, 'rgba(255,255,255,0)'); ctx.fillStyle = sh; ctx.fillRect(0, 0, c.width, c.height); }
+    if (t.premium) { const sh = ctx.createLinearGradient(0, 0, c.width, c.height); sh.addColorStop(0, 'rgba(255,255,255,.12)'); sh.addColorStop(.45, 'rgba(255,255,255,0)'); ctx.fillStyle = sh; ctx.fillRect(0, 0, c.width, c.height); ctx.strokeStyle = t.ring; ctx.lineWidth = Math.max(1, .3 * u); ctx.strokeRect(b * .45, b * .45, c.width - b * .9, c.height - b * .9); }
     ctx.drawImage(img, b, b, W, H);
     const y0 = b + H, x = b + 1.5 * u, cw = c.width - 2 * x;
     ctx.fillStyle = t.ink; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
@@ -791,7 +891,7 @@ async function renderGraded(p, index, maxSide) {
     ctx.font = font(2.6 * u, 700); ctx.fillText('/10', x + sw + .6 * u, y0 + panel * .66);
     const tx = x + sw + 7 * u; const tw = cw - (tx - x);
     ctx.globalAlpha = .75; spaced(ctx, `${.3 * u}px`);
-    ctx.fillText(fitText(ctx, 'GRADEIT · AI CONDITION GRADE', tw, 1.6 * u, 700), tx, y0 + panel * .3);
+    ctx.fillText(fitText(ctx, caps(g, 'GRADEIT · AI CONDITION GRADE'), tw, 1.6 * u, 700), tx, y0 + panel * .3);
     ctx.globalAlpha = 1; spaced(ctx, '0px');
     ctx.fillText(fitText(ctx, t.desc, tw, 3.4 * u, 800), tx, y0 + panel * .55);
     ctx.globalAlpha = .85;
@@ -811,11 +911,11 @@ async function renderGraded(p, index, maxSide) {
       ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 3 * u; ctx.shadowOffsetY = .8 * u;
       rrect(ctx, x, y, cw, ch, 2.6 * u); ctx.fillStyle = 'rgba(16,17,22,.9)'; ctx.fill();
       ctx.restore();
-      rrect(ctx, x, y, cw, ch, 2.6 * u); ctx.strokeStyle = t.c1; ctx.lineWidth = Math.max(1, .35 * u); ctx.stroke();
+      rrect(ctx, x, y, cw, ch, 2.6 * u); ctx.strokeStyle = accent(t); ctx.lineWidth = Math.max(1, .35 * u); ctx.stroke();
       const r = 6.1 * u; drawSeal(ctx, x + 2.2 * u + r, y + ch / 2 + .2 * u, r, g);
       const tx = x + 4.4 * u + 2 * r, tw = cw - (tx - x) - 2 * u;
       ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,255,255,.62)'; spaced(ctx, `${.28 * u}px`);
-      ctx.fillText(fitText(ctx, 'GRADEIT · AI GRADED', tw, 1.45 * u, 700), tx, y + 4.4 * u);
+      ctx.fillText(fitText(ctx, caps(g, 'GRADEIT · AI GRADED'), tw, 1.45 * u, 700), tx, y + 4.4 * u);
       spaced(ctx, '0px'); ctx.fillStyle = '#fff';
       ctx.fillText(fitText(ctx, t.desc, tw, 2.7 * u, 800), tx, y + 8 * u);
       ctx.fillStyle = 'rgba(255,255,255,.82)';
@@ -832,7 +932,7 @@ async function renderGraded(p, index, maxSide) {
       const x = corner.endsWith('left') ? m : W - m - pw, y = corner.startsWith('top') ? m : H - m - ph;
       ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 2.5 * u; ctx.shadowOffsetY = .6 * u;
       rrect(ctx, x, y, pw, ph, ph / 2); ctx.fillStyle = grad(ctx, x, y, pw, ph, t); ctx.fill(); ctx.restore();
-      rrect(ctx, x, y, pw, ph, ph / 2); ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = Math.max(1, .25 * u); ctx.stroke();
+      rrect(ctx, x, y, pw, ph, ph / 2); ctx.strokeStyle = t.ring || 'rgba(255,255,255,.45)'; ctx.lineWidth = Math.max(1, .25 * u); ctx.stroke();
       ctx.fillStyle = t.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       let cx = x + 3 * u;
       ctx.font = font(3.2 * u, 800); ctx.fillText(s1, cx, y + ph / 2 + .15 * u); cx += w1 + 1.6 * u;
@@ -847,13 +947,36 @@ async function renderGraded(p, index, maxSide) {
 const toBlob = (c, q = .95) => new Promise(r => c.toBlob(r, 'image/jpeg', q));
 const previewUrls = [];
 let previewTimer = null, previewRun = 0;
-function schedulePreviews() { if (!analysis) return; clearTimeout(previewTimer); previewTimer = setTimeout(renderPreviews, 150); }
+const gradedCount = () => photos.filter(p => p.analysed).length; // only photos the grade is based on
+function schedulePreviews() {
+  if (!analysis) return;
+  if (!renderHold()) return;
+  clearTimeout(previewTimer); previewTimer = setTimeout(renderPreviews, 150);
+}
+// When the photos are too unclear for a reliable grade, hold the labels back (returns false).
+function renderHold() {
+  const g = gradeNow();
+  const held = g.uncertain && !provisionalOk;
+  const box = $('hold'); box.textContent = ''; box.hidden = !held && !g.uncertain;
+  $('wm-tools').hidden = held;
+  if (held) {
+    box.append(el('p', null, `The photos aren't clear enough for a reliable grade (likely ${rangeText(g)}), so graded photos are held back to avoid showing buyers a misleading score.`));
+    box.append(el('p', null, 'Add sharper close-ups in step 1 (see "How to get an accurate grade") and re-analyse.'));
+    const b = el('button', 'secondary', 'Create them anyway, marked "Provisional"'); b.type = 'button';
+    b.onclick = () => { provisionalOk = true; schedulePreviews(); };
+    box.append(b);
+  } else if (g.uncertain) {
+    box.append(el('p', null, 'These labels are marked "Provisional" with the likely range, because the photos were not clear enough.'));
+    box.lastChild.style.margin = '0';
+  }
+  return !held;
+}
 async function renderPreviews() {
   const run = ++previewRun;
   const box = $('previews');
   try {
     const items = [];
-    for (let i = 0; i < photos.length; i++) {
+    for (let i = 0; i < gradedCount(); i++) {
       const c = await renderGraded(photos[i], i, PREVIEW_MAX_SIDE);
       if (run !== previewRun) return; // a newer render started
       items.push(URL.createObjectURL(await toBlob(c, .85)));
@@ -889,8 +1012,8 @@ async function download(i, btn) {
 }
 $('dl-all').onclick = async () => {
   const b = $('dl-all'); b.disabled = true;
-  for (let i = 0; i < photos.length; i++) {
-    b.textContent = `Preparing ${i + 1} of ${photos.length}…`;
+  for (let i = 0; i < gradedCount(); i++) {
+    b.textContent = `Preparing ${i + 1} of ${gradedCount()}…`;
     await download(i);
     await new Promise(r => setTimeout(r, 500)); // browsers block many downloads fired at once
   }
@@ -929,15 +1052,16 @@ $('restart').onclick = () => {
   if (!confirm('Start over? The current grade and test results will be cleared.')) return;
   photos.forEach(p => URL.revokeObjectURL(p.url));
   previewUrls.splice(0).forEach(u => URL.revokeObjectURL(u));
-  photos = []; analysis = null; tests = []; functionalOn = false; gradeId = ''; lastAnalysedKey = '';
+  photos = []; analysis = null; tests = []; functionalOn = false; gradeId = ''; lastAnalysedKey = ''; provisionalOk = false;
+  $('guide').open = true;
   $('desc').value = ''; $('results').hidden = true; $('previews').textContent = '';
-  renderThumbs(); renderSteps(); showError('');
+  renderThumbs(); showError('');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
-function renderAll() { renderProduct(); renderGrade(); renderPhysical(); renderFunctional(); renderLayouts(); renderSteps(); schedulePreviews(); }
+function renderAll() { renderProduct(); renderGrade(); renderPhysical(); renderFunctional(); renderLayouts(); schedulePreviews(); }
 
-fillCats(); renderThumbs(); renderLayouts(); renderSteps();
+fillCats(); renderThumbs(); renderLayouts();
 if (!CATS.length) showError('The category list (categories.js) did not load. Make sure categories.js is uploaded next to index.html.');
 </script>
 </body>

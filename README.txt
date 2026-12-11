@@ -20,9 +20,14 @@ HOW IT WORKS
    preview, and download each photo in full quality (up to 5000 px). Originals are not changed.
    "Certificate strip" and "Full frame" add the label outside the photo, so nothing is covered.
 
+7. PHOTO QUALITY: photos under 1200 px are flagged before analysis. The AI rates each photo
+   (Good / Fair / Poor) and never treats "no scratches visible" in an unclear photo as clean.
+   When it's unsure, the grade shows a likely range (e.g. "likely 3.5-7.5") and graded photos
+   are held back; you can add close-ups and re-analyse, or create them marked "Provisional".
+
 GRADE COLOURS (the score is rounded down, so 8.9 is "Very Good")
-10 gold · 9 emerald · 8 blue · 7 teal · 6 light green · 5 yellow · 4 orange ·
-3 dark orange · 2 red · 1 dark red · 0 grey
+10 black with gold (premium) · 9 emerald · 8 blue · 7 cyan-teal · 6 light green ·
+5 yellow · 4 orange · 3 dark orange · 2 red · 1 dark red · 0 grey
 
 FILES
 - index.html      The page people see (and the watermark drawing).

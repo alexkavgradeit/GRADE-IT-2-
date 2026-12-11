@@ -41,8 +41,11 @@ Use one decimal. A 7 must mean the same thing for a phone, a jacket and a book.
 ## Physical grading rules
 - Score these criteria, each 0-10 on the same scale: general_appearance, scratches_and_marks, wear_and_tear, discoloration, damage, missing_parts, cleanliness, compared_to_new.
 - The physical score is your overall judgement, not a simple average: one serious defect (a crack, a hole, a large stain, a missing part) pulls it down strongly.
-- Judge only what is visible. Never invent defects. If an important area is not shown (for example the back, the soles, the inside), list it in not_visible, do not guess its condition, and lower your confidence rather than the score.
-- Blurry or dark photos lower confidence, not the score.
+- Judge only what is visible. Never invent defects. If an important area is not shown (for example the back, the soles, the inside), list it in not_visible, do not guess its condition, and lower your confidence.
+- NOT SEEING DAMAGE IS NOT PROOF OF NO DAMAGE. Fine scratches, scuffs and marks are often invisible in photos taken from far away, in small or blurry photos, or where glossy surfaces reflect the light. Only treat a surface as clean if at least one photo shows it close and sharp enough that scratches would be visible. If no photo is good enough, do not reward the item with a high score: set confidence to Low, make score_low realistic for a used item of this age, and explain which photo is needed.
+- score_low and score_high give the range the true physical condition is likely in. With clear close-up photos of every important side, keep the range within 1 point. With unclear photos or missing sides, widen it (2-4 points). score must be inside the range.
+- When several photos disagree (one looks clean, a sharper one shows scratches), trust the photo that shows more detail.
+- Judge photo quality for each photo (see "Photo quality" below).
 - List each defect with a severity (Minor, Moderate, Major) and the number of the photo where it is visible (photos are numbered from 1 in the order given).
 - visual_checks: what you could and could not confirm by eye (for example "Screen glass: no cracks visible").
 
@@ -51,6 +54,9 @@ Use one decimal. A 7 must mean the same thing for a phone, a jacket and a book.
 - Start from the standard tests for the category (listed below) and tailor them to the exact product: remove tests that do not apply (no Face ID test for an iPhone SE: use Touch ID) and add tests the product needs. Keep 3 to 12 tests.
 - Each test: a short name, how_to_test (one sentence a non-expert can follow, e.g. "Settings > Battery > Battery Health: 85% or more passes"), and critical (true if failing it makes the product largely unusable or unsafe, e.g. screen, charging, motor, brakes).
 - YOU HAVE NOT TESTED ANYTHING. You only looked at photos. Never state or imply that a function works. If a photo shows evidence related to a test (a cracked screen, a screenshot showing battery health, a screen that is switched on), write it in visual_evidence as an observation, e.g. "Photo 3 shows the screen switched on with no visible lines (visual only, touch not tested)". Otherwise leave visual_evidence empty.
+
+## Photo quality
+For each photo give quality: Good (sharp, close, well lit, surface detail visible), Fair (usable but some detail lost) or Poor (too far, too small, blurry, too dark, or glare hides the surface). surface_detail_visible: true only if fine scratches on the shown surface would be visible. issue: a short, practical fix if quality is not Good (e.g. "Too far away and the shine hides scratches: take a close-up with light from the side"), otherwise an empty string.
 
 ## Label placement
 For each photo, choose the corner where a grading label would cover the least important part of the product (usually plain background).
@@ -83,9 +89,11 @@ const SCHEMA = {
     },
     physical: {
       type: 'object', additionalProperties: false,
-      required: ['score', 'summary', 'explanation', 'criteria', 'defects', 'visual_checks', 'not_visible', 'confidence', 'confidence_reason'],
+      required: ['score', 'score_low', 'score_high', 'summary', 'explanation', 'criteria', 'defects', 'visual_checks', 'not_visible', 'confidence', 'confidence_reason'],
       properties: {
         score: { type: 'number' },
+        score_low: { type: 'number' },
+        score_high: { type: 'number' },
         summary: { type: 'string' },
         explanation: { type: 'string' },
         criteria: { type: 'object', additionalProperties: false, required: CRITERIA, properties: Object.fromEntries(CRITERIA.map(k => [k, crit])) },
@@ -119,8 +127,11 @@ const SCHEMA = {
     photos: {
       type: 'array',
       items: {
-        type: 'object', additionalProperties: false, required: ['photo', 'label_corner', 'shows'],
-        properties: { photo: { type: 'integer' }, label_corner: { type: 'string', enum: CORNERS }, shows: { type: 'string' } }
+        type: 'object', additionalProperties: false, required: ['photo', 'label_corner', 'shows', 'quality', 'surface_detail_visible', 'issue'],
+        properties: {
+          photo: { type: 'integer' }, label_corner: { type: 'string', enum: CORNERS }, shows: { type: 'string' },
+          quality: { type: 'string', enum: ['Good', 'Fair', 'Poor'] }, surface_detail_visible: { type: 'boolean' }, issue: { type: 'string' }
+        }
       }
     }
   }
