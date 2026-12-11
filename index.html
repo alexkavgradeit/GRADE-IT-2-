@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GradeIt – AI condition grading for second-hand items</title>
+<style>
+:root{--bg:#f4f3ef;--surface:#fff;--surface2:#f8f7f4;--text:#16171a;--muted:#6b6b70;--line:#e4e2dc;--ink:#111214;--ink-text:#fff;--gold:#c9972b;--ok:#0f9f6e;--bad:#d4382c;--warn:#c98a06;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f11;--surface:#17181b;--surface2:#1d1e22;--text:#f1f0ec;--muted:#a3a2a8;--line:#2c2d32;--ink:#f1f0ec;--ink-text:#111214;--gold:#e2b552;--ok:#3fcf98;--bad:#f0675c;--warn:#e9b23c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0f11;--surface:#17181b;--surface2:#1d1e22;--text:#f1f0ec;--muted:#a3a2a8;--line:#2c2d32;--ink:#f1f0ec;--ink-text:#111214;--gold:#e2b552;--ok:#3fcf98;--bad:#f0675c;--warn:#e9b23c;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:#0f1013;color:#fff;padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top,0px));margin-top:calc(-1 * env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.brand svg{width:28px;height:28px}
+.top .tag{font-size:.8rem;color:#b9b6ad}
+main{max-width:860px;margin:0 auto;padding:26px 18px 70px}
+.hero h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;margin:0 0 8px;letter-spacing:-.025em}
+.hero p{color:var(--muted);margin:0 0 22px;max-width:640px}
+.steps{display:flex;gap:6px;list-style:none;padding:0;margin:0 0 20px;overflow-x:auto}
+.steps li{flex:1;min-width:92px;font-size:.78rem;font-weight:600;color:var(--muted);border-top:3px solid var(--line);padding-top:6px}
+.steps li.done{color:var(--text);border-color:var(--gold)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px}
+.card h2{font-size:1.1rem;margin:0 0 4px;letter-spacing:-.01em}
+.card .lead{color:var(--muted);font-size:.92rem;margin:0 0 16px}
+label,.lbl{font-weight:600;font-size:.86rem;display:block;margin-bottom:6px}
+input[type=text],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text);font:inherit}
+textarea{min-height:64px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:34px 16px;text-align:center;color:var(--muted);cursor:pointer;background:var(--surface2);transition:border-color .15s}
+.drop:hover,.drop.over{border-color:var(--gold);color:var(--text)}
+.drop b{display:block;color:var(--text);font-size:1.05rem;margin-bottom:2px}
+.drop svg{width:34px;height:34px;margin-bottom:6px;opacity:.7}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:14px}
+.thumb{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--surface2)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .n{position:absolute;left:5px;top:5px;background:rgba(0,0,0,.7);color:#fff;font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:8px}
+.thumb button{position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;cursor:pointer;line-height:1}
+.count{font-size:.84rem;color:var(--muted);margin-top:8px}
+.primary{width:100%;padding:15px;border:0;border-radius:12px;background:var(--ink);color:var(--ink-text);font-weight:700;cursor:pointer;font-size:1rem}
+.primary:disabled{opacity:.4;cursor:not-allowed}
+.secondary{padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-weight:600;font-size:.9rem}
+.secondary:disabled{opacity:.45;cursor:not-allowed}
+.linkbtn{background:none;border:0;padding:0;color:var(--text);text-decoration:underline;cursor:pointer;font-size:.9rem}
+.err{color:var(--bad);margin-top:12px;font-size:.92rem}
+.progress{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--muted);font-size:.92rem}
+.spin{width:18px;height:18px;border:2.5px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.chip.high{color:var(--ok)}.chip.medium{color:var(--warn)}.chip.low{color:var(--bad)}
+.chip.crit{color:var(--bad);border-color:transparent;background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.h-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.alert{border-radius:12px;padding:12px 14px;font-size:.9rem;margin:0 0 16px;background:color-mix(in srgb,var(--warn) 13%,transparent);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent)}
+.notes{font-size:.88rem;color:var(--muted);margin:0 0 14px}
+.alts{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px}
+.alts button{font-size:.8rem;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);cursor:pointer}
+/* overall grade */
+.overall{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.seal{flex:none;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,var(--c1),var(--c2));color:var(--ink2);box-shadow:0 10px 30px -10px var(--c2),inset 0 0 0 5px rgba(255,255,255,.18);position:relative}
+.seal::after{content:"";position:absolute;inset:9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45)}
+.seal b{display:block;font-size:2.7rem;line-height:1;font-weight:800;letter-spacing:-.03em}
+.seal span{font-size:.8rem;font-weight:700;opacity:.85}
+.overall .desc{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;color:var(--solid)}
+.overall .sub{color:var(--muted);font-size:.92rem;margin-top:2px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.split .box{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface2)}
+.split .box .k{font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.split .box .v{font-size:1.6rem;font-weight:800;color:var(--solid);letter-spacing:-.02em}
+.split .box .v small{font-size:.9rem;color:var(--muted);font-weight:600}
+.split .box .s{font-size:.84rem;color:var(--muted)}
+.scale{margin-top:20px}
+.scale .bar{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;position:relative}
+.scale .seg{height:12px;border-radius:3px}
+.scale .nums{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;font-size:.7rem;color:var(--muted);text-align:center;margin-top:4px}
+.scale .mark{position:absolute;top:-9px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid var(--text);transform:translateX(-7px)}
+.explain{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--surface2);font-size:.9rem}
+.explain p{margin:0 0 4px}.explain p:last-child{margin:0}
+/* criteria */
+.bars{display:grid;gap:11px;margin-top:16px}
+.bar-row .r{display:flex;justify-content:space-between;font-size:.86rem;gap:10px}
+.bar-row .r span:first-child{font-weight:600}
+.bar-row .note{font-size:.8rem;color:var(--muted)}
+.track{height:7px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:4px}
+.fill{height:100%;border-radius:6px}
+h3{font-size:.95rem;margin:20px 0 6px}
+ul.clean{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+ul.clean li{font-size:.9rem;padding:8px 10px;border-radius:10px;background:var(--surface2);display:flex;gap:8px;align-items:flex-start}
+.sev{flex:none;font-size:.7rem;font-weight:800;padding:2px 7px;border-radius:6px;text-transform:uppercase;letter-spacing:.03em}
+.sev.Minor{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.sev.Moderate{background:color-mix(in srgb,#ea580c 18%,transparent);color:#ea580c}
+.sev.Major{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.ph{flex:none;font-size:.75rem;color:var(--muted);margin-left:auto}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.legend div{font-size:.8rem;border-radius:10px;padding:8px 10px;background:var(--surface2)}
+.legend b{display:block;font-size:.82rem}
+/* tests */
+.tests{display:grid;gap:10px}
+.test{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.test.passed{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.test.failed{border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}
+.test .t-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.test .name{font-weight:700;font-size:.95rem}
+.test .how{font-size:.84rem;color:var(--muted);margin-top:2px}
+.test .ev{font-size:.82rem;margin-top:8px;padding:6px 9px;border-radius:8px;background:var(--surface2)}
+.seg3{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.seg3 button{border:0;background:transparent;padding:7px 11px;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--muted)}
+.seg3 button+button{border-left:1px solid var(--line)}
+.seg3 button[aria-checked="true"][data-v="passed"]{background:var(--ok);color:#fff}
+.seg3 button[aria-checked="true"][data-v="failed"]{background:var(--bad);color:#fff}
+.seg3 button[aria-checked="true"][data-v="untested"]{background:var(--line);color:var(--text)}
+.progressbar{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 14px}
+.progressbar div{height:100%;background:var(--ok)}
+.addtest{display:flex;gap:8px;margin-top:12px}
+.addtest input{flex:1}
+/* watermark */
+.layouts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.layouts button{border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:10px 6px;cursor:pointer;font-size:.8rem;font-weight:600;text-align:center}
+.layouts button[aria-checked="true"]{border:2px solid var(--gold);padding:9px 5px}
+.layouts svg{display:block;width:100%;height:44px;margin-bottom:6px}
+.opts{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-size:.9rem}
+.opts select{width:auto;padding:8px 10px}
+.opts label{display:flex;align-items:center;gap:6px;margin:0;font-weight:500}
+.previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.pv{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface2)}
+.pv button.img{display:block;width:100%;border:0;padding:0;background:#000;cursor:zoom-in}
+.pv img{display:block;width:100%;height:220px;object-fit:contain}
+.pv .row{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font-size:.84rem;gap:8px}
+.dl-all{margin-top:16px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-inner{max-width:100%;max-height:100%;display:flex;flex-direction:column;gap:12px;align-items:center}
+.modal img{max-width:100%;max-height:calc(100vh - 120px);border-radius:8px}
+.modal .acts{display:flex;gap:10px}
+.modal .acts button{padding:10px 18px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+.restart{display:block;margin:10px auto 0}
+.foot{color:var(--muted);font-size:.8rem;text-align:center;margin-top:24px}
+@media (max-width:560px){.grid2,.split{grid-template-columns:1fr}.layouts{grid-template-columns:repeat(2,1fr)}.legend{grid-template-columns:1fr}.top .tag{display:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9E08B"/><stop offset="1" stop-color="#C9972B"/></linearGradient></defs><circle cx="16" cy="16" r="15" fill="url(#lg)"/><circle cx="16" cy="16" r="11.5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/><path d="M10.5 16.5l3.6 3.6 7.4-7.6" fill="none" stroke="#3B2A00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    GradeIt
+  </div>
+  <span class="tag">AI condition grading for resale</span>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Grade any second-hand item, then list it with a professional grading label.</h1>
+    <p>Upload photos. GradeIt identifies the item, grades how it looks from 0 to 10, gives you a checklist to test how it works, and creates graded photos for Vinted and other marketplaces.</p>
+  </section>
+
+  <ol class="steps" id="steps" aria-label="Progress">
+    <li>1 · Upload</li><li>2 · Identify</li><li>3 · Condition</li><li>4 · Function tests</li><li>5 · Graded photos</li>
+  </ol>
+
+  <!-- 1. Upload -->
+  <section class="card" id="upload-card">
+    <h2>1. Upload photos</h2>
+    <p class="lead">Use good light and show every side, close-ups of any marks, labels or model numbers. Up to 8 photos.</p>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Add photos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>
+      <b>Drop photos here</b>or tap to choose
+    </div>
+    <input id="file" type="file" accept="image/*" multiple hidden>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="count" id="count"></div>
+    <div class="field" style="margin-top:16px">
+      <label for="desc">Short description <span style="font-weight:400;color:var(--muted)">(optional – helps if the item is hard to recognise)</span></label>
+      <textarea id="desc" maxlength="400" placeholder="e.g. iPhone 13, 128 GB, blue – or – vintage leather handbag, 1990s"></textarea>
+    </div>
+    <button class="primary" id="analyse" disabled>Analyse item</button>
+    <div class="progress" id="progress" hidden><div class="spin" aria-hidden="true"></div><span id="progress-text">Analysing…</span></div>
+    <div class="err" id="err" role="alert" hidden></div>
+  </section>
+
+  <div id="results" hidden>
+    <!-- 2. Product -->
+    <section class="card" id="product-card">
+      <div class="h-row"><h2>2. Product</h2><span class="chip" id="id-conf"></span></div>
+      <p class="lead">Identified automatically. Correct anything that's wrong.</p>
+      <div class="alert" id="id-alert" hidden></div>
+      <p class="notes" id="id-notes"></p>
+      <div class="alts" id="id-alts"></div>
+      <div class="field"><label for="f-name">Product name</label><input id="f-name" type="text" maxlength="120"></div>
+      <div class="grid2">
+        <div class="field"><label for="f-brand">Brand</label><input id="f-brand" type="text" maxlength="120"></div>
+        <div class="field"><label for="f-model">Model</label><input id="f-model" type="text" maxlength="120"></div>
+        <div class="field"><label for="f-cat">Category</label><select id="f-cat"></select></div>
+        <div class="field"><label for="f-sub">Subcategory</label><select id="f-sub"></select></div>
+      </div>
+      <button class="secondary" id="reanalyse" disabled>Re-analyse with my corrections</button>
+    </section>
+
+    <!-- Overall -->
+    <section class="card" id="grade-card" aria-live="polite"></section>
+
+    <!-- 3. Physical -->
+    <section class="card" id="physical-card"></section>
+
+    <!-- 4. Functional -->
+    <section class="card" id="functional-card"></section>
+
+    <!-- 5. Graded photos -->
+    <section class="card" id="photos-card">
+      <h2>5. Graded photos</h2>
+      <p class="lead">New images with your grading label. Your original photos are not changed.</p>
+      <div class="layouts" id="layouts" role="radiogroup" aria-label="Label layout"></div>
+      <div class="opts">
+        <label id="pos-wrap">Label position
+          <select id="pos">
+            <option value="auto">Auto (avoid the product)</option>
+            <option value="top-left">Top left</option><option value="top-right">Top right</option>
+            <option value="bottom-left">Bottom left</option><option value="bottom-right">Bottom right</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="show-name" checked> Show product name</label>
+      </div>
+      <div class="previews" id="previews"></div>
+      <button class="primary dl-all" id="dl-all">Download all graded photos</button>
+    </section>
+
+    <button class="secondary restart" id="restart">Start over with a new item</button>
+  </div>
+
+  <p class="foot">GradeIt grades are AI estimates from photos plus the tests you complete. They are not a guarantee of condition.</p>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Graded photo preview" hidden>
+  <div class="modal-inner">
+    <img id="modal-img" alt="Graded photo preview">
+    <div class="acts">
+      <button id="modal-dl" style="background:#fff;color:#111">Download full quality</button>
+      <button id="modal-close" style="background:#333;color:#fff">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="categories.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let CATS = window.GRADEIT_CATEGORIES || []; // from categories.js
+const MAX_PHOTOS = 8;
+const EXPORT_MAX_SIDE = 5000;   // full-quality download limit (keeps phones from running out of memory)
+const PREVIEW_MAX_SIDE = 1100;
+
+// ---------- grade colours (0-10) ----------
+const TIERS = [
+  { desc: 'Unusable',                     c1: '#A1A1AA', c2: '#5F5F68', ink: '#FFFFFF', solid: '#6B6B74' },
+  { desc: 'Heavily Damaged',              c1: '#9F1D24', c2: '#6E0F14', ink: '#FFFFFF', solid: '#8E1A20' },
+  { desc: 'Very Poor Condition',          c1: '#EF4444', c2: '#C21F1F', ink: '#FFFFFF', solid: '#D02B2B' },
+  { desc: 'Poor Condition',               c1: '#D9530F', c2: '#9F3608', ink: '#FFFFFF', solid: '#C2410C' },
+  { desc: 'Noticeable Wear',              c1: '#FB8A2E', c2: '#E8640C', ink: '#FFFFFF', solid: '#E8690F' },
+  { desc: 'Average Condition',            c1: '#FBD13D', c2: '#E3A80B', ink: '#3A2A00', solid: '#C99405' },
+  { desc: 'Acceptable Condition',         c1: '#A7DB6A', c2: '#6DB33F', ink: '#173300', solid: '#5C9E32' },
+  { desc: 'Good Condition',               c1: '#1FC1AE', c2: '#0E7F75', ink: '#FFFFFF', solid: '#0F8F84' },
+  { desc: 'Very Good Condition',          c1: '#4C8DF6', c2: '#1D4ED8', ink: '#FFFFFF', solid: '#2563EB' },
+  { desc: 'Excellent Condition',          c1: '#19C48A', c2: '#047857', ink: '#FFFFFF', solid: '#059669' },
+  { desc: 'Like New',                     c1: '#FBE7A1', c2: '#C9972B', ink: '#3B2A00', solid: '#B8861F', gold: true }
+];
+const clamp10 = n => Math.max(0, Math.min(10, Math.round((Number(n) || 0) * 10) / 10));
+const fmt = n => clamp10(n).toFixed(1).replace(/\.0$/, '');
+const tierOf = n => TIERS[Math.floor(clamp10(n))]; // rounds down: 8.9 is "Very Good", only a true 10 is gold
+
+// ---------- state ----------
+let photos = [];          // {file, url, img}
+let analysis = null;      // what the server returned
+let tests = [];           // {name, how, critical, evidence, status: 'passed'|'failed'|'untested', custom}
+let functionalOn = false; // does this product get functional tests?
+let gradeId = '', gradeDate = '';
+let layout = 'strip';
+let lastAnalysedKey = '';
+
+// ---------- 1. upload ----------
+function renderThumbs() {
+  const t = $('thumbs'); t.textContent = '';
+  const locked = !!analysis;
+  photos.forEach((p, i) => {
+    const d = document.createElement('div'); d.className = 'thumb';
+    const im = document.createElement('img'); im.src = p.url; im.alt = `Photo ${i + 1}`;
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = i + 1;
+    d.append(im, n);
+    if (!locked) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', `Remove photo ${i + 1}`);
+      b.onclick = () => { URL.revokeObjectURL(p.url); photos.splice(i, 1); renderThumbs(); };
+      d.append(b);
+    }
+    t.append(d);
+  });
+  $('count').textContent = photos.length ? `${photos.length} of ${MAX_PHOTOS} photos` + (locked ? ' · start over to change photos' : '') : '';
+  $('analyse').disabled = !photos.length || locked;
+  $('analyse').hidden = locked;
+  $('drop').hidden = locked;
+}
+function addFiles(list) {
+  let skipped = 0;
+  for (const f of list) {
+    if (!f.type.startsWith('image/')) continue;
+    if (photos.length >= MAX_PHOTOS) { skipped++; continue; }
+    photos.push({ file: f, url: URL.createObjectURL(f), img: null });
+  }
+  renderThumbs();
+  showError(skipped ? `Only ${MAX_PHOTOS} photos can be graded at once; ${skipped} not added.` : '');
+}
+const drop = $('drop');
+drop.onclick = () => $('file').click();
+drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('file').click(); } };
+$('file').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+
+function showError(msg) { $('err').textContent = msg; $('err').hidden = !msg; }
+function loadImg(p) {
+  if (p.img) return Promise.resolve(p.img);
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => { p.img = img; resolve(img); };
+    img.onerror = () => reject(new Error('One of the photos could not be opened. Try saving it as JPEG or PNG (some HEIC photos only open in Safari).'));
+    img.src = p.url;
+  });
+}
+// Small copy for the AI (the original stays untouched for the graded image).
+async function smallJpeg(p) {
+  const img = await loadImg(p);
+  const s = Math.min(1, 1024 / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.8).split(',')[1];
+}
+
+// ---------- calling the server ----------
+async function analyse(withCorrections) {
+  showError('');
+  const btns = [$('analyse'), $('reanalyse')]; btns.forEach(b => b.disabled = true);
+  $('progress').hidden = false;
+  const steps = ['Preparing photos…', 'Identifying the product…', 'Inspecting condition…', 'Building the test checklist…'];
+  let si = 0; $('progress-text').textContent = steps[0];
+  const tick = setInterval(() => { si = Math.min(steps.length - 1, si + 1); $('progress-text').textContent = steps[si]; }, 6000);
+  try {
+    const images = await Promise.all(photos.map(smallJpeg));
+    const body = { images, description: $('desc').value.trim() };
+    if (withCorrections) body.corrections = currentFields();
+    const res = await fetch('/api/grade', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    let data;
+    try { data = await res.json(); } catch { throw new Error(res.status === 413 ? 'The photos are too large together. Remove one and try again.' : 'Something went wrong. Please try again.'); }
+    if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+    applyAnalysis(data);
+  } catch (e) {
+    showError(e.message || 'Something went wrong. Please try again.');
+    if (!analysis) $('upload-card').scrollIntoView({ behavior: 'smooth' });
+  } finally {
+    clearInterval(tick);
+    $('progress').hidden = true;
+    renderThumbs();
+    $('reanalyse').disabled = !analysis || !fieldsChanged();
+  }
+}
+$('analyse').onclick = () => analyse(false);
+$('reanalyse').onclick = () => analyse(true);
+
+function applyAnalysis(data) {
+  const first = !analysis;
+  const oldStatus = Object.fromEntries(tests.map(t => [t.name.toLowerCase(), t.status]));
+  const custom = tests.filter(t => t.custom);
+  analysis = data;
+  if (!gradeId) {
+    gradeId = 'GI-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+    gradeDate = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  const f = data.functional || { applies: false, tests: [] };
+  functionalOn = !!f.applies || custom.length > 0;
+  tests = (f.tests || []).map(t => ({
+    name: t.name, how: t.how_to_test, critical: !!t.critical, evidence: t.visual_evidence || '',
+    status: oldStatus[t.name.toLowerCase()] || 'untested', custom: false
+  })).concat(custom);
+
+  const id = data.identification;
+  $('f-name').value = id.product_name || '';
+  $('f-brand').value = id.brand || '';
+  $('f-model').value = id.model || '';
+  setCategory(id.category, id.subcategory);
+  lastAnalysedKey = JSON.stringify(currentFields());
+
+  renderAll();
+  $('results').hidden = false;
+  if (first) $('product-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ---------- 2. product ----------
+function fillCats() {
+  const sel = $('f-cat'); sel.textContent = '';
+  CATS.forEach(c => { const o = document.createElement('option'); o.textContent = c.name; sel.append(o); });
+}
+function setCategory(cat, sub) {
+  const known = CATS.find(c => c.name === cat) || { name: cat || 'Other', subs: [] };
+  if (!CATS.includes(known)) { const o = document.createElement('option'); o.textContent = known.name; $('f-cat').append(o); }
+  $('f-cat').value = known.name;
+  const s = $('f-sub'); s.textContent = '';
+  const subs = [...known.subs];
+  if (sub && !subs.includes(sub)) subs.unshift(sub);
+  subs.push('Other');
+  subs.forEach(x => { const o = document.createElement('option'); o.textContent = x; s.append(o); });
+  s.value = sub && subs.includes(sub) ? sub : subs[0];
+}
+function currentFields() {
+  return { product_name: $('f-name').value.trim(), brand: $('f-brand').value.trim(), model: $('f-model').value.trim(), category: $('f-cat').value, subcategory: $('f-sub').value };
+}
+function fieldsChanged() { return JSON.stringify(currentFields()) !== lastAnalysedKey; }
+['f-name', 'f-brand', 'f-model'].forEach(id => $(id).addEventListener('input', () => { $('reanalyse').disabled = !fieldsChanged(); schedulePreviews(); }));
+$('f-cat').onchange = () => { setCategory($('f-cat').value, ''); $('reanalyse').disabled = !fieldsChanged(); };
+$('f-sub').onchange = () => { $('reanalyse').disabled = !fieldsChanged(); };
+
+function renderProduct() {
+  const id = analysis.identification;
+  const conf = $('id-conf');
+  conf.className = 'chip ' + id.confidence.toLowerCase();
+  conf.textContent = `${id.confidence} confidence`;
+  $('id-notes').textContent = id.identification_notes || '';
+  const alert = $('id-alert');
+  if (id.confidence === 'Low') {
+    alert.hidden = false;
+    alert.textContent = "We're not sure what this item is. Please check the details below, or add a short description in step 1, then press \"Re-analyse with my corrections\".";
+  } else alert.hidden = true;
+  const alts = $('id-alts'); alts.textContent = '';
+  (id.possible_alternatives || []).slice(0, 5).forEach(a => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Could be: ' + a;
+    b.onclick = () => { $('f-name').value = a; $('reanalyse').disabled = !fieldsChanged(); schedulePreviews(); };
+    alts.append(b);
+  });
+}
+
+// ---------- scoring (done here, so it updates live as tests are marked) ----------
+function functionalResult() {
+  if (!functionalOn || !tests.length) return null;
+  const w = t => t.critical ? 3 : 1; // critical tests count three times as much
+  const tested = tests.filter(t => t.status !== 'untested');
+  const passed = tested.filter(t => t.status === 'passed');
+  const failedCritical = tested.filter(t => t.status === 'failed' && t.critical);
+  const totalW = tests.reduce((s, t) => s + w(t), 0);
+  const testedW = tested.reduce((s, t) => s + w(t), 0);
+  const passedW = passed.reduce((s, t) => s + w(t), 0);
+  let score = testedW ? 10 * passedW / testedW : null;
+  if (score != null && failedCritical.length) score = Math.min(score, 3);
+  return {
+    score: score == null ? null : clamp10(score), tested: tested.length, total: tests.length,
+    passed: passed.length, failed: tested.length - passed.length, failedCritical: failedCritical.length,
+    coverage: totalW ? testedW / totalW : 0
+  };
+}
+function gradeNow() {
+  const P = clamp10(analysis.physical.score);
+  const fr = functionalResult();
+  let overall = P, status, verify, lines = [];
+  if (!fr) {
+    status = 'physical'; verify = 'Visual inspection';
+    lines.push(`This item has no functional parts, so the overall grade is the physical condition: ${fmt(P)}/10.`);
+  } else if (fr.score == null) {
+    status = 'unverified'; verify = 'Function not verified';
+    lines.push(`No functional tests have been completed yet, so the overall grade shows the physical condition only (${fmt(P)}/10).`);
+    lines.push('Complete the tests below to include how well it works. Until then, the label will say "Function not verified".');
+  } else {
+    overall = (P + fr.score) / 2;
+    lines.push(`Overall = average of physical ${fmt(P)} and functional ${fmt(fr.score)} = ${fmt(overall)}.`);
+    const cap = Math.min(P, fr.score) + 2; // the weaker side limits the grade
+    if (overall > cap) {
+      overall = cap;
+      lines.push(`The overall grade can be at most 2 points above the weaker score (${fmt(Math.min(P, fr.score))}), so it is ${fmt(cap)}.`);
+    }
+    if (fr.failedCritical) {
+      overall = Math.min(overall, 4);
+      lines.push(`A critical test failed, so the functional score is capped at 3 and the overall grade at 4.`);
+    }
+    if (fr.tested < fr.total) {
+      status = 'partial'; verify = `Function ${fr.passed}/${fr.total} verified`;
+      lines.push(`${fr.total - fr.tested} of ${fr.total} tests are not done yet. The functional score is based only on the ${fr.tested} completed.`);
+    } else {
+      status = fr.failed ? 'tested' : 'verified';
+      verify = fr.failed ? `Function tested · ${fr.failed} failed` : 'Function verified';
+    }
+  }
+  overall = clamp10(overall);
+  return { overall, P, fr, status, verify, lines, tier: tierOf(overall) };
+}
+
+// ---------- overall card ----------
+function setTierVars(el, t) {
+  el.style.setProperty('--c1', t.c1); el.style.setProperty('--c2', t.c2);
+  el.style.setProperty('--ink2', t.ink); el.style.setProperty('--solid', t.solid);
+}
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+function renderGrade() {
+  const g = gradeNow();
+  const box = $('grade-card'); box.textContent = '';
+  setTierVars(box, g.tier);
+  const h = el('h2', null, 'Overall grade'); h.style.marginBottom = '14px';
+  const row = el('div', 'overall');
+  const seal = el('div', 'seal'); const si = el('div');
+  si.append(el('b', null, fmt(g.overall)), el('span', null, 'out of 10'));
+  seal.append(si);
+  const t = el('div');
+  t.append(el('div', 'desc', g.tier.desc), el('div', 'sub', `${currentFields().product_name || 'Item'} · ${g.verify}`));
+  row.append(seal, t);
+  box.append(h, row);
+
+  const split = el('div', 'split');
+  const pBox = el('div', 'box'); setTierVars(pBox, tierOf(g.P));
+  pBox.append(el('div', 'k', 'Physical condition'));
+  const pv = el('div', 'v', fmt(g.P)); pv.append(el('small', null, ' /10')); pBox.append(pv, el('div', 's', 'How it looks – from your photos'));
+  const fBox = el('div', 'box');
+  fBox.append(el('div', 'k', 'Functional condition'));
+  fBox.style.setProperty('--solid', 'var(--muted)');
+  if (!g.fr) { fBox.append(el('div', 'v', '—'), el('div', 's', 'Not applicable for this item')); }
+  else if (g.fr.score == null) { fBox.append(el('div', 'v', '—'), el('div', 's', `Not verified · 0 of ${g.fr.total} tests done`)); }
+  else {
+    setTierVars(fBox, tierOf(g.fr.score));
+    const fv = el('div', 'v', fmt(g.fr.score)); fv.append(el('small', null, ' /10'));
+    fBox.append(fv, el('div', 's', `How it works – ${g.fr.tested} of ${g.fr.total} tests done`));
+  }
+  split.append(pBox, fBox); box.append(split);
+
+  // colour scale with marker
+  const scale = el('div', 'scale'); const bar = el('div', 'bar'); const nums = el('div', 'nums');
+  TIERS.forEach((t, i) => {
+    const s = el('div', 'seg'); s.style.background = `linear-gradient(135deg,${t.c1},${t.c2})`; s.title = `${i}: ${t.desc}`; bar.append(s);
+    nums.append(el('span', null, i));
+  });
+  const mark = el('div', 'mark'); mark.style.left = `calc(${(g.overall + 0.5) / 11 * 100}% )`; bar.append(mark);
+  bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', `Grade ${fmt(g.overall)} on a scale from 0 to 10`);
+  scale.append(bar, nums); box.append(scale);
+
+  const ex = el('div', 'explain'); g.lines.forEach(l => ex.append(el('p', null, l))); box.append(ex);
+}
+
+// ---------- 3. physical card ----------
+const CRIT_LABELS = {
+  general_appearance: 'General appearance', scratches_and_marks: 'Scratches & marks', wear_and_tear: 'Wear & tear',
+  discoloration: 'Discoloration', damage: 'Damage', missing_parts: 'Missing parts', cleanliness: 'Cleanliness', compared_to_new: 'Compared with new'
+};
+function renderPhysical() {
+  const p = analysis.physical;
+  const box = $('physical-card'); box.textContent = '';
+  const t = tierOf(p.score);
+  const head = el('div', 'h-row');
+  const h = el('h2', null, '3. Physical condition');
+  const sc = el('span', 'chip', `${fmt(p.score)}/10 · ${t.desc}`); sc.style.color = t.solid;
+  head.append(h, sc);
+  box.append(head, el('p', 'lead', p.summary));
+  const ex = el('div', 'explain'); ex.style.marginTop = '0';
+  ex.append(el('p', null, p.explanation));
+  const c = el('p', null, `How sure: ${p.confidence} – ${p.confidence_reason}`); c.style.color = 'var(--muted)'; ex.append(c);
+  box.append(ex);
+
+  const bars = el('div', 'bars');
+  for (const [k, label] of Object.entries(CRIT_LABELS)) {
+    const v = p.criteria?.[k]; if (!v) continue;
+    const s = clamp10(v.score);
+    const r = el('div', 'bar-row'); const top = el('div', 'r');
+    top.append(el('span', null, label), el('span', null, fmt(s) + '/10'));
+    const tr = el('div', 'track'); const f = el('div', 'fill');
+    f.style.width = s * 10 + '%'; f.style.background = `linear-gradient(90deg,${tierOf(s).c1},${tierOf(s).c2})`;
+    tr.append(f); r.append(top, tr);
+    if (v.note) r.append(el('div', 'note', v.note));
+    bars.append(r);
+  }
+  box.append(bars);
+
+  box.append(el('h3', null, 'Defects that affected the grade'));
+  const dl = el('ul', 'clean');
+  if (!p.defects?.length) dl.append(el('li', null, 'No defects visible in the photos.'));
+  (p.defects || []).forEach(d => {
+    const li = el('li'); li.append(el('span', 'sev ' + d.severity, d.severity), el('span', null, d.description));
+    if (d.photo) li.append(el('span', 'ph', 'Photo ' + d.photo));
+    dl.append(li);
+  });
+  box.append(dl);
+
+  box.append(el('h3', null, 'Checked by eye in the photos'));
+  const vl = el('ul', 'clean');
+  (p.visual_checks?.length ? p.visual_checks : ['—']).forEach(v => vl.append(el('li', null, '👁 ' + v)));
+  box.append(vl);
+
+  if (p.not_visible?.length) {
+    box.append(el('h3', null, 'Not visible – add photos of these for a more reliable grade'));
+    const nl = el('ul', 'clean');
+    p.not_visible.forEach(v => nl.append(el('li', null, v)));
+    box.append(nl);
+  }
+}
+
+// ---------- 4. functional card ----------
+function renderFunctional() {
+  const box = $('functional-card'); box.textContent = '';
+  box.append(el('h2', null, '4. Functional tests'));
+  if (!functionalOn) {
+    box.append(el('p', 'lead', analysis.functional?.reason || 'This item has no working parts, so only the physical condition is graded.'));
+    const b = el('button', 'linkbtn', 'This item has working parts – add a test');
+    b.type = 'button'; b.onclick = () => { functionalOn = true; renderFunctional(); $('new-test')?.focus(); };
+    box.append(b);
+    return;
+  }
+  box.append(el('p', 'lead', 'GradeIt cannot test anything from a photo. Do each test yourself and mark the result. Only tests you mark count towards the functional score.'));
+  const legend = el('div', 'legend');
+  [['👁 Seen in photos', 'Physical checks the AI made by eye (step 3).'], ['✓ Tested by you', 'Tests you marked Passed or Failed.'], ['? Not verified', 'Tests not done yet. Shown on the label.']]
+    .forEach(([a, b]) => { const d = el('div'); d.append(el('b', null, a), b); legend.append(d); });
+  box.append(legend);
+
+  const fr = functionalResult();
+  const done = fr ? fr.tested : 0;
+  box.append(el('div', 'lbl', `${done} of ${tests.length} tests completed` + (fr && fr.score != null ? ` · functional score ${fmt(fr.score)}/10` : '')));
+  const pb = el('div', 'progressbar'); const pbi = el('div'); pbi.style.width = (tests.length ? done / tests.length * 100 : 0) + '%'; pb.append(pbi); box.append(pb);
+
+  const list = el('div', 'tests');
+  tests.forEach((t, i) => {
+    const card = el('div', 'test ' + t.status);
+    const top = el('div', 't-top');
+    const left = el('div');
+    const name = el('div', 'name', t.name);
+    if (t.critical) { name.append(' '); name.append(el('span', 'chip crit', 'Critical')); }
+    left.append(name);
+    if (t.how) left.append(el('div', 'how', t.how));
+    const seg = el('div', 'seg3'); seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', `Result for ${t.name}`);
+    [['passed', 'Passed'], ['failed', 'Failed'], ['untested', 'Not tested']].forEach(([v, label]) => {
+      const b = el('button', null, label); b.type = 'button'; b.dataset.v = v;
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(t.status === v));
+      b.onclick = () => { t.status = v; onTestsChanged(i); };
+      seg.append(b);
+    });
+    top.append(left, seg); card.append(top);
+    if (t.evidence) card.append(el('div', 'ev', '👁 From the photos (not a test): ' + t.evidence));
+    if (t.custom) {
+      const rm = el('button', 'linkbtn', 'Remove this test'); rm.type = 'button'; rm.style.marginTop = '8px'; rm.style.fontSize = '.8rem';
+      rm.onclick = () => { tests.splice(i, 1); if (!tests.length && !analysis.functional?.applies) functionalOn = false; onTestsChanged(); };
+      card.append(rm);
+    }
+    list.append(card);
+  });
+  box.append(list);
+
+  const add = el('div', 'addtest');
+  const inp = el('input'); inp.type = 'text'; inp.id = 'new-test'; inp.maxLength = 80; inp.placeholder = 'Add your own test, e.g. "Bluetooth pairs with my phone"';
+  inp.setAttribute('aria-label', 'New test name');
+  const ab = el('button', 'secondary', 'Add test'); ab.type = 'button';
+  const doAdd = () => { const v = inp.value.trim(); if (!v) return; tests.push({ name: v, how: '', critical: false, evidence: '', status: 'untested', custom: true }); onTestsChanged(); $('new-test')?.focus(); };
+  ab.onclick = doAdd; inp.onkeydown = e => { if (e.key === 'Enter') doAdd(); };
+  add.append(inp, ab); box.append(add);
+}
+function onTestsChanged(focusIndex) {
+  renderFunctional(); renderGrade(); renderSteps(); schedulePreviews();
+  if (focusIndex != null) {
+    const groups = document.querySelectorAll('#functional-card .seg3');
+    groups[focusIndex]?.querySelector('[aria-checked="true"]')?.focus();
+  }
+}
+
+function renderSteps() {
+  const items = $('steps').children;
+  const fr = analysis ? functionalResult() : null;
+  const done = [photos.length > 0, !!analysis, !!analysis, !!analysis && (!fr || fr.tested === fr.total), !!analysis];
+  [...items].forEach((li, i) => li.classList.toggle('done', done[i]));
+}
+
+// ---------- 5. watermark ----------
+const LAYOUTS = [
+  { id: 'strip', name: 'Certificate strip', svg: '<rect x="2" y="2" width="56" height="28" rx="3" fill="#bbb"/><rect x="2" y="30" width="56" height="12" rx="2" fill="#15161b"/><circle cx="9" cy="36" r="4" fill="#4C8DF6"/><rect x="16" y="33" width="22" height="2.5" fill="#fff"/><rect x="16" y="37.5" width="14" height="2" fill="#888"/>' },
+  { id: 'seal', name: 'Corner seal', svg: '<rect x="2" y="2" width="56" height="40" rx="3" fill="#bbb"/><rect x="31" y="27" width="24" height="12" rx="2.5" fill="#15161b"/><circle cx="37" cy="33" r="4" fill="#4C8DF6"/><rect x="43" y="31" width="9" height="2" fill="#fff"/>' },
+  { id: 'frame', name: 'Full frame', svg: '<rect x="2" y="2" width="56" height="40" rx="3" fill="#2563EB"/><rect x="5" y="5" width="50" height="26" fill="#bbb"/><rect x="7" y="34" width="14" height="4" fill="#fff"/><rect x="24" y="35" width="18" height="2.5" fill="#cfe0ff"/>' },
+  { id: 'tag', name: 'Minimal tag', svg: '<rect x="2" y="2" width="56" height="40" rx="3" fill="#bbb"/><rect x="34" y="32" width="21" height="7" rx="3.5" fill="#2563EB"/><rect x="37" y="34.5" width="14" height="2" fill="#fff"/>' }
+];
+function renderLayouts() {
+  const box = $('layouts'); box.textContent = '';
+  LAYOUTS.forEach(l => {
+    const b = el('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(l.id === layout));
+    b.innerHTML = `<svg viewBox="0 0 60 44" aria-hidden="true">${l.svg}</svg>`;
+    b.append(l.name);
+    b.onclick = () => { layout = l.id; renderLayouts(); schedulePreviews(); };
+    box.append(b);
+  });
+  $('pos-wrap').hidden = !(layout === 'seal' || layout === 'tag');
+}
+$('pos').onchange = () => schedulePreviews();
+$('show-name').onchange = () => schedulePreviews();
+
+const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+const font = (px, w = 600) => `${w} ${px}px ${FONT}`;
+function fitText(ctx, text, maxW, px, w) {
+  let size = px; ctx.font = font(size, w);
+  while (ctx.measureText(text).width > maxW && size > px * 0.62) { size *= 0.95; ctx.font = font(size, w); }
+  if (ctx.measureText(text).width > maxW) {
+    while (text.length > 1 && ctx.measureText(text + '…').width > maxW) text = text.slice(0, -1);
+    text += '…';
+  }
+  return text;
+}
+function spaced(ctx, em) { if ('letterSpacing' in ctx) ctx.letterSpacing = em; }
+function grad(ctx, x, y, w, h, t) { const g = ctx.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, t.c1); g.addColorStop(1, t.c2); return g; }
+function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
+
+// The round score seal used by several layouts.
+function drawSeal(ctx, cx, cy, r, g) {
+  const t = g.tier;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.fillStyle = grad(ctx, cx - r, cy - r, 2 * r, 2 * r, t); ctx.fill();
+  if (t.gold) { // soft shine for 10/10
+    const sh = ctx.createRadialGradient(cx - r * .35, cy - r * .45, r * .05, cx - r * .35, cy - r * .45, r * 1.1);
+    sh.addColorStop(0, 'rgba(255,255,255,.75)'); sh.addColorStop(.5, 'rgba(255,255,255,.08)'); sh.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sh; ctx.fill();
+  }
+  ctx.beginPath(); ctx.arc(cx, cy, r * .84, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = Math.max(1, r * .045); ctx.stroke();
+  ctx.fillStyle = t.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.font = font(r * .74, 800); spaced(ctx, '0px');
+  ctx.fillText(fmt(g.overall), cx, cy + r * .2);
+  ctx.font = font(r * .25, 700); spaced(ctx, `${r * .02}px`);
+  ctx.fillText('/ 10', cx, cy + r * .55);
+  ctx.restore();
+}
+function labelLines(g) {
+  const fields = currentFields();
+  const fr = g.fr;
+  const detail = !fr ? `Physical ${fmt(g.P)}/10 · visual inspection`
+    : fr.score == null ? `Physical ${fmt(g.P)} · Function not verified`
+    : `Physical ${fmt(g.P)} · Function ${fmt(fr.score)}`;
+  const verifyIcon = g.status === 'verified' ? '✓ ' : g.status === 'partial' ? '◐ ' : g.status === 'unverified' ? '? ' : g.status === 'tested' ? '! ' : '👁 ';
+  return { name: $('show-name').checked ? fields.product_name : '', detail, verify: (verifyIcon + g.verify).toUpperCase() };
+}
+
+// Draws one graded image. Returns a canvas. maxSide controls the resolution.
+async function renderGraded(p, index, maxSide) {
+  const img = await loadImg(p);
+  const s = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+  const W = Math.round(img.naturalWidth * s), H = Math.round(img.naturalHeight * s);
+  const u = Math.min(W, H) / 100; // all sizes are in "u" so the label looks the same at any resolution
+  const g = gradeNow(); const t = g.tier; const L = labelLines(g);
+  const c = document.createElement('canvas'); const ctx = c.getContext('2d');
+  const corner = $('pos').value === 'auto' ? (analysis.photos?.find(x => x.photo === index + 1)?.label_corner || 'bottom-right') : $('pos').value;
+
+  if (layout === 'strip') {
+    // A certificate band added BELOW the photo, so nothing in the photo is covered.
+    const band = Math.round(20 * u);
+    c.width = W; c.height = H + band;
+    ctx.drawImage(img, 0, 0, W, H);
+    const bg = ctx.createLinearGradient(0, H, 0, H + band); bg.addColorStop(0, '#1A1B21'); bg.addColorStop(1, '#0D0E12');
+    ctx.fillStyle = bg; ctx.fillRect(0, H, W, band);
+    ctx.fillStyle = grad(ctx, 0, H, W, 0, t); ctx.fillRect(0, H, W, Math.max(2, .7 * u));
+    const pad = 4 * u, r = band * .34;
+    drawSeal(ctx, pad + r, H + band / 2 + .35 * u, r, g);
+    const x = pad * 1.6 + 2 * r;
+    const rightW = W / u > 115 ? 34 * u : 0; // room for the verification block on wider photos
+    const textW = W - x - pad - (rightW ? rightW + pad : 0);
+    const ys = L.name ? [.27, .53, .73, .91] : [.33, .62, .85];
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = 'rgba(255,255,255,.62)'; spaced(ctx, `${.32 * u}px`);
+    ctx.fillText(fitText(ctx, 'GRADEIT · AI CONDITION GRADE', textW, 1.75 * u, 700), x, H + band * ys[0]);
+    spaced(ctx, '0px'); ctx.fillStyle = '#fff';
+    ctx.fillText(fitText(ctx, t.desc, textW, 3.7 * u, 800), x, H + band * ys[1]);
+    ctx.fillStyle = 'rgba(255,255,255,.82)';
+    ctx.fillText(fitText(ctx, rightW ? L.detail : `${L.detail} · ${L.verify.toLowerCase()}`, textW, 2 * u, 500), x, H + band * ys[2]);
+    if (L.name) { ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillText(fitText(ctx, L.name, textW, 2 * u, 500), x, H + band * ys[3]); }
+    if (rightW) {
+      const rx = W - pad;
+      ctx.textAlign = 'right';
+      ctx.fillStyle = t.c1; spaced(ctx, `${.2 * u}px`);
+      ctx.fillText(fitText(ctx, L.verify, rightW, 1.8 * u, 800), rx, H + band * .4);
+      spaced(ctx, `${.25 * u}px`); ctx.fillStyle = 'rgba(255,255,255,.55)';
+      ctx.fillText(fitText(ctx, `${gradeId} · ${gradeDate}`, rightW, 1.55 * u, 600), rx, H + band * .62);
+      spaced(ctx, '0px');
+    }
+  } else if (layout === 'frame') {
+    // A coloured frame around the photo with the grade in a bottom panel.
+    const b = Math.round(2.4 * u), panel = Math.round(15 * u);
+    c.width = W + 2 * b; c.height = H + b + panel;
+    ctx.fillStyle = grad(ctx, 0, 0, c.width, c.height, t); ctx.fillRect(0, 0, c.width, c.height);
+    if (t.gold) { const sh = ctx.createLinearGradient(0, 0, c.width, c.height); sh.addColorStop(0, 'rgba(255,255,255,.35)'); sh.addColorStop(.45, 'rgba(255,255,255,0)'); ctx.fillStyle = sh; ctx.fillRect(0, 0, c.width, c.height); }
+    ctx.drawImage(img, b, b, W, H);
+    const y0 = b + H, x = b + 1.5 * u, cw = c.width - 2 * x;
+    ctx.fillStyle = t.ink; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+    ctx.font = font(8.2 * u, 800); spaced(ctx, '0px');
+    const score = fmt(g.overall); ctx.fillText(score, x, y0 + panel * .66);
+    const sw = ctx.measureText(score).width;
+    ctx.font = font(2.6 * u, 700); ctx.fillText('/10', x + sw + .6 * u, y0 + panel * .66);
+    const tx = x + sw + 7 * u; const tw = cw - (tx - x);
+    ctx.globalAlpha = .75; spaced(ctx, `${.3 * u}px`);
+    ctx.fillText(fitText(ctx, 'GRADEIT · AI CONDITION GRADE', tw, 1.6 * u, 700), tx, y0 + panel * .3);
+    ctx.globalAlpha = 1; spaced(ctx, '0px');
+    ctx.fillText(fitText(ctx, t.desc, tw, 3.4 * u, 800), tx, y0 + panel * .55);
+    ctx.globalAlpha = .85;
+    ctx.fillText(fitText(ctx, [L.detail, L.name].filter(Boolean).join(' · '), tw, 1.9 * u, 500), tx, y0 + panel * .76);
+    ctx.globalAlpha = .7;
+    ctx.fillText(fitText(ctx, `${L.verify.toLowerCase()} · ${gradeId} · ${gradeDate}`, tw, 1.55 * u, 600), tx, y0 + panel * .92);
+    ctx.globalAlpha = 1;
+  } else {
+    c.width = W; c.height = H;
+    ctx.drawImage(img, 0, 0, W, H);
+    const m = 3 * u;
+    if (layout === 'seal') {
+      // A compact authentication-style card in the emptiest corner.
+      const cw = Math.min(50 * u, W - 2 * m), ch = 17 * u;
+      const x = corner.endsWith('left') ? m : W - m - cw, y = corner.startsWith('top') ? m : H - m - ch;
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 3 * u; ctx.shadowOffsetY = .8 * u;
+      rrect(ctx, x, y, cw, ch, 2.6 * u); ctx.fillStyle = 'rgba(16,17,22,.9)'; ctx.fill();
+      ctx.restore();
+      rrect(ctx, x, y, cw, ch, 2.6 * u); ctx.strokeStyle = t.c1; ctx.lineWidth = Math.max(1, .35 * u); ctx.stroke();
+      const r = 6.1 * u; drawSeal(ctx, x + 2.2 * u + r, y + ch / 2 + .2 * u, r, g);
+      const tx = x + 4.4 * u + 2 * r, tw = cw - (tx - x) - 2 * u;
+      ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,255,255,.62)'; spaced(ctx, `${.28 * u}px`);
+      ctx.fillText(fitText(ctx, 'GRADEIT · AI GRADED', tw, 1.45 * u, 700), tx, y + 4.4 * u);
+      spaced(ctx, '0px'); ctx.fillStyle = '#fff';
+      ctx.fillText(fitText(ctx, t.desc, tw, 2.7 * u, 800), tx, y + 8 * u);
+      ctx.fillStyle = 'rgba(255,255,255,.82)';
+      ctx.fillText(fitText(ctx, L.detail, tw, 1.6 * u, 500), tx, y + 11 * u);
+      ctx.fillStyle = 'rgba(255,255,255,.55)';
+      ctx.fillText(fitText(ctx, L.name || `${gradeId} · ${gradeDate}`, tw, 1.45 * u, 600), tx, y + 13.9 * u);
+    } else {
+      // Minimal pill.
+      ctx.font = font(3.2 * u, 800);
+      const s1 = `${fmt(g.overall)}/10`; const w1 = ctx.measureText(s1).width;
+      ctx.font = font(2.3 * u, 600); const s2 = t.desc; const w2 = ctx.measureText(s2).width;
+      ctx.font = font(1.3 * u, 800); spaced(ctx, `${.25 * u}px`); const s3 = 'GRADEIT'; const w3 = ctx.measureText(s3).width; spaced(ctx, '0px');
+      const ph = 7.4 * u, pw = Math.min(W - 2 * m, 3 * u + w1 + 1.6 * u + w2 + 2 * u + w3 + 3 * u);
+      const x = corner.endsWith('left') ? m : W - m - pw, y = corner.startsWith('top') ? m : H - m - ph;
+      ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 2.5 * u; ctx.shadowOffsetY = .6 * u;
+      rrect(ctx, x, y, pw, ph, ph / 2); ctx.fillStyle = grad(ctx, x, y, pw, ph, t); ctx.fill(); ctx.restore();
+      rrect(ctx, x, y, pw, ph, ph / 2); ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = Math.max(1, .25 * u); ctx.stroke();
+      ctx.fillStyle = t.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      let cx = x + 3 * u;
+      ctx.font = font(3.2 * u, 800); ctx.fillText(s1, cx, y + ph / 2 + .15 * u); cx += w1 + 1.6 * u;
+      ctx.font = font(2.3 * u, 600); ctx.fillText(fitText(ctx, s2, pw - (cx - x) - w3 - 5 * u, 2.3 * u, 600), cx, y + ph / 2 + .15 * u);
+      ctx.globalAlpha = .7; ctx.font = font(1.3 * u, 800); spaced(ctx, `${.25 * u}px`); ctx.textAlign = 'right';
+      ctx.fillText(s3, x + pw - 3 * u, y + ph / 2 + .15 * u); ctx.globalAlpha = 1; spaced(ctx, '0px');
+    }
+  }
+  return c;
+}
+
+const toBlob = (c, q = .95) => new Promise(r => c.toBlob(r, 'image/jpeg', q));
+const previewUrls = [];
+let previewTimer = null, previewRun = 0;
+function schedulePreviews() { if (!analysis) return; clearTimeout(previewTimer); previewTimer = setTimeout(renderPreviews, 150); }
+async function renderPreviews() {
+  const run = ++previewRun;
+  const box = $('previews');
+  try {
+    const items = [];
+    for (let i = 0; i < photos.length; i++) {
+      const c = await renderGraded(photos[i], i, PREVIEW_MAX_SIDE);
+      if (run !== previewRun) return; // a newer render started
+      items.push(URL.createObjectURL(await toBlob(c, .85)));
+    }
+    previewUrls.splice(0).forEach(u => URL.revokeObjectURL(u));
+    previewUrls.push(...items);
+    box.textContent = '';
+    items.forEach((url, i) => {
+      const card = el('div', 'pv');
+      const ib = el('button', 'img'); ib.type = 'button'; ib.setAttribute('aria-label', `Preview graded photo ${i + 1}`);
+      const im = el('img'); im.src = url; im.alt = `Graded photo ${i + 1}`;
+      ib.append(im); ib.onclick = () => openModal(i);
+      const row = el('div', 'row'); row.append(el('span', null, `Photo ${i + 1}`));
+      const dl = el('button', 'secondary', 'Download'); dl.type = 'button'; dl.onclick = () => download(i, dl);
+      row.append(dl); card.append(ib, row); box.append(card);
+    });
+  } catch (e) { showError(e.message); }
+}
+function fileName(i) {
+  const base = (currentFields().product_name || 'item').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'item';
+  return `${base}-graded-${fmt(gradeNow().overall).replace('.', '-')}-photo${i + 1}.jpg`;
+}
+async function download(i, btn) {
+  const old = btn?.textContent; if (btn) { btn.disabled = true; btn.textContent = 'Preparing…'; }
+  try {
+    const c = await renderGraded(photos[i], i, EXPORT_MAX_SIDE);
+    const blob = await toBlob(c, .95);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fileName(i);
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  } catch (e) { showError(e.message || 'Could not create the image.'); }
+  finally { if (btn) { btn.disabled = false; btn.textContent = old; } }
+}
+$('dl-all').onclick = async () => {
+  const b = $('dl-all'); b.disabled = true;
+  for (let i = 0; i < photos.length; i++) {
+    b.textContent = `Preparing ${i + 1} of ${photos.length}…`;
+    await download(i);
+    await new Promise(r => setTimeout(r, 500)); // browsers block many downloads fired at once
+  }
+  b.disabled = false; b.textContent = 'Download all graded photos';
+};
+
+// Preview modal
+let modalIndex = 0, lastFocus = null;
+let modalUrl = '';
+async function openModal(i) {
+  modalIndex = i; lastFocus = document.activeElement;
+  $('modal-img').src = previewUrls[i]; $('modal').hidden = false; $('modal-close').focus();
+  // Draw a fresh, sharper copy so the preview always matches the latest grade and layout.
+  const c = await renderGraded(photos[i], i, 2000);
+  if ($('modal').hidden || modalIndex !== i) return;
+  if (modalUrl) URL.revokeObjectURL(modalUrl);
+  modalUrl = URL.createObjectURL(await toBlob(c, .9));
+  $('modal-img').src = modalUrl;
+}
+function closeModal() { $('modal').hidden = true; lastFocus?.focus(); }
+$('modal-close').onclick = closeModal;
+$('modal').onclick = e => { if (e.target === $('modal')) closeModal(); };
+$('modal-dl').onclick = () => download(modalIndex, $('modal-dl'));
+document.addEventListener('keydown', e => {
+  if ($('modal').hidden) return;
+  if (e.key === 'Escape') closeModal();
+  if (e.key === 'Tab') { // keep focus inside the dialog
+    const f = [$('modal-dl'), $('modal-close')];
+    const i = f.indexOf(document.activeElement);
+    e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+  }
+});
+
+// ---------- start over ----------
+$('restart').onclick = () => {
+  if (!confirm('Start over? The current grade and test results will be cleared.')) return;
+  photos.forEach(p => URL.revokeObjectURL(p.url));
+  previewUrls.splice(0).forEach(u => URL.revokeObjectURL(u));
+  photos = []; analysis = null; tests = []; functionalOn = false; gradeId = ''; lastAnalysedKey = '';
+  $('desc').value = ''; $('results').hidden = true; $('previews').textContent = '';
+  renderThumbs(); renderSteps(); showError('');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+function renderAll() { renderProduct(); renderGrade(); renderPhysical(); renderFunctional(); renderLayouts(); renderSteps(); schedulePreviews(); }
+
+fillCats(); renderThumbs(); renderLayouts(); renderSteps();
+if (!CATS.length) showError('The category list (categories.js) did not load. Make sure categories.js is uploaded next to index.html.');
+</script>
+</body>
+</html>
